@@ -83,12 +83,14 @@ const AdminAppointments = () => {
       <div className="animate-fade-in">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <h1 className="text-2xl font-display font-bold text-foreground">Appointments</h1>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 bg-secondary rounded-xl p-1">
             {(['all', 'daily', 'weekly'] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
-                className={`salon-btn-ghost capitalize ${view === v ? 'bg-secondary text-foreground' : ''}`}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold capitalize transition-all duration-200 ${
+                  view === v ? 'bg-primary text-primary-foreground shadow-md' : 'text-muted-foreground hover:text-foreground'
+                }`}
               >
                 {v}
               </button>
@@ -109,31 +111,33 @@ const AdminAppointments = () => {
 
         <div className="salon-card overflow-x-auto">
           {loading ? (
-            <p className="text-muted-foreground text-sm py-6 text-center">Loading...</p>
+            <div className="flex items-center justify-center py-8">
+              <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
           ) : bookings.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-6 text-center">No bookings found.</p>
+            <p className="text-muted-foreground text-sm py-8 text-center font-medium">No bookings found.</p>
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b text-left">
-                  <th className="pb-3 text-muted-foreground font-medium">Date</th>
-                  <th className="pb-3 text-muted-foreground font-medium">Time</th>
-                  <th className="pb-3 text-muted-foreground font-medium">Client</th>
-                  <th className="pb-3 text-muted-foreground font-medium">Phone</th>
-                  <th className="pb-3 text-muted-foreground font-medium">Service</th>
-                  <th className="pb-3 text-muted-foreground font-medium">Status</th>
-                  <th className="pb-3 text-muted-foreground font-medium">Actions</th>
+                <tr className="border-b">
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Date</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Time</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Client</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Phone</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Service</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Status</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {bookings.map((b) => (
-                  <tr key={b.id} className="border-b last:border-0">
-                    <td className="py-3 text-foreground">{new Date(b.booking_date).toLocaleDateString('en-KE', { month: 'short', day: 'numeric' })}</td>
-                    <td className="py-3 font-medium text-foreground">{b.booking_time}</td>
-                    <td className="py-3 text-foreground">{b.users?.name || 'N/A'}</td>
-                    <td className="py-3 text-muted-foreground">{b.users?.phone || 'N/A'}</td>
-                    <td className="py-3 text-foreground">{b.services?.service_name || 'N/A'}</td>
-                    <td className="py-3">
+                  <tr key={b.id} className="border-b last:border-0 hover:bg-secondary/30 transition-colors">
+                    <td className="py-4 text-foreground">{new Date(b.booking_date).toLocaleDateString('en-KE', { month: 'short', day: 'numeric' })}</td>
+                    <td className="py-4 font-semibold text-foreground">{b.booking_time}</td>
+                    <td className="py-4 text-foreground">{b.users?.name || 'N/A'}</td>
+                    <td className="py-4 text-muted-foreground">{b.users?.phone || 'N/A'}</td>
+                    <td className="py-4 text-foreground font-medium">{b.services?.service_name || 'N/A'}</td>
+                    <td className="py-4">
                       <button onClick={() => handleStatusToggle(b.id, b.status)}>
                         <span className={
                           b.status === 'confirmed' ? 'salon-badge-confirmed' :
@@ -143,7 +147,7 @@ const AdminAppointments = () => {
                         </span>
                       </button>
                     </td>
-                    <td className="py-3">
+                    <td className="py-4">
                       <div className="flex gap-1">
                         {b.status !== 'cancelled' && (
                           <>

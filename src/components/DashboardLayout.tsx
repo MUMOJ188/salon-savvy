@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useLocation } from 'react-router-dom';
-import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home } from 'lucide-react';
+import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User } from 'lucide-react';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -25,16 +25,21 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         { to: '/client/appointments', label: 'My Appointments', icon: Clock },
       ];
 
+  const getInitials = (name?: string) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Top Nav */}
-      <header className="border-b bg-card sticky top-0 z-30">
+      <header className="border-b bg-burgundy sticky top-0 z-30 shadow-lg">
         <div className="container flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full salon-gradient flex items-center justify-center">
+            <div className="w-9 h-9 rounded-full salon-gradient flex items-center justify-center shadow-md">
               <Scissors className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-display font-bold text-lg text-foreground">Smart Salon</span>
+            <span className="font-display font-bold text-lg text-burgundy-foreground">Smart Salon</span>
           </div>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -42,7 +47,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`salon-btn-ghost ${location.pathname === item.to ? 'bg-secondary text-foreground' : ''}`}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                  location.pathname === item.to
+                    ? 'bg-primary text-primary-foreground shadow-md'
+                    : 'text-burgundy-foreground/80 hover:bg-burgundy-foreground/10 hover:text-burgundy-foreground'
+                }`}
               >
                 <item.icon className="w-4 h-4" />
                 {item.label}
@@ -51,10 +60,16 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span className="text-sm text-muted-foreground hidden sm:block">
-              {profile?.name}
-            </span>
-            <button onClick={signOut} className="salon-btn-ghost text-destructive">
+            {/* Avatar */}
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shadow-md">
+                {getInitials(profile?.name)}
+              </div>
+              <span className="text-sm text-burgundy-foreground/80 hidden sm:block font-medium">
+                {profile?.name}
+              </span>
+            </div>
+            <button onClick={signOut} className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-burgundy-foreground/70 hover:bg-burgundy-foreground/10 hover:text-burgundy-foreground transition-all duration-200">
               <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline">Logout</span>
             </button>
@@ -63,12 +78,16 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       </header>
 
       {/* Mobile Nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t z-30 flex justify-around py-2">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-burgundy border-t border-burgundy-foreground/10 z-30 flex justify-around py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
         {navItems.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className={`flex flex-col items-center gap-1 px-3 py-1 text-xs ${location.pathname === item.to ? 'text-primary' : 'text-muted-foreground'}`}
+            className={`flex flex-col items-center gap-1 px-3 py-1 text-xs rounded-lg transition-all duration-200 ${
+              location.pathname === item.to
+                ? 'text-primary'
+                : 'text-burgundy-foreground/60'
+            }`}
           >
             <item.icon className="w-5 h-5" />
             {item.label}
@@ -77,7 +96,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       </nav>
 
       {/* Content */}
-      <main className="container py-6 pb-24 md:pb-6">
+      <main className="container py-8 pb-24 md:pb-8">
         {children}
       </main>
     </div>

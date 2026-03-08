@@ -94,8 +94,8 @@ const BookAppointment = () => {
     return (
       <DashboardLayout>
         <div className="max-w-md mx-auto text-center animate-fade-in py-12">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 mb-6">
-            <CheckCircle className="w-10 h-10 text-emerald-600" />
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/15 mb-6">
+            <CheckCircle className="w-10 h-10 text-primary" />
           </div>
           <h2 className="text-2xl font-display font-bold text-foreground">Booking Confirmed!</h2>
           <p className="text-muted-foreground mt-2">
@@ -118,7 +118,7 @@ const BookAppointment = () => {
 
         <form onSubmit={handleBook} className="space-y-6">
           {error && (
-            <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>
+            <div className="p-3 rounded-xl bg-destructive/10 text-destructive text-sm font-medium">{error}</div>
           )}
 
           {/* Service Selection */}
@@ -130,14 +130,14 @@ const BookAppointment = () => {
                   type="button"
                   key={s.id}
                   onClick={() => setSelectedService(s.id)}
-                  className={`p-4 rounded-lg border text-left transition-all ${
+                  className={`p-4 rounded-xl border-2 text-left transition-all duration-200 ${
                     selectedService === s.id
-                      ? 'border-primary bg-primary/5 ring-2 ring-primary/20'
-                      : 'border-border hover:border-primary/50'
+                      ? 'border-primary bg-primary/10 shadow-md'
+                      : 'border-border hover:border-primary/40 hover:shadow-sm'
                   }`}
                 >
-                  <p className="font-medium text-foreground">{s.service_name}</p>
-                  <p className="text-sm text-primary font-semibold mt-1">KSh {s.price}</p>
+                  <p className="font-semibold text-foreground">{s.service_name}</p>
+                  <p className="text-sm text-primary font-bold mt-1">KSh {s.price}</p>
                 </button>
               ))}
             </div>
@@ -175,12 +175,12 @@ const BookAppointment = () => {
                       key={slot}
                       disabled={isBooked}
                       onClick={() => setSelectedTime(slot)}
-                      className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-all ${
+                      className={`py-2.5 px-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
                         isBooked
                           ? 'bg-muted text-muted-foreground/40 cursor-not-allowed line-through'
                           : selectedTime === slot
-                          ? 'salon-gradient text-primary-foreground'
-                          : 'border border-border text-foreground hover:border-primary/50'
+                          ? 'salon-gradient text-primary-foreground shadow-md'
+                          : 'border-2 border-border text-foreground hover:border-primary/40'
                       }`}
                     >
                       {slot}
@@ -196,7 +196,7 @@ const BookAppointment = () => {
 
           <button
             type="submit"
-            className="salon-btn-primary w-full"
+            className="salon-btn-primary w-full text-base"
             disabled={loading || !selectedService || !selectedDate || !selectedTime}
           >
             {loading ? 'Booking...' : 'Confirm Booking'}
