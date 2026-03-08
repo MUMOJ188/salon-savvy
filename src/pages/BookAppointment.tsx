@@ -25,6 +25,7 @@ const BookAppointment = () => {
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
+  const [serviceAvailability, setServiceAvailability] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
@@ -37,6 +38,29 @@ const BookAppointment = () => {
     };
     fetchServices();
   }, []);
+
+  // Check availability per service for selected date
+  useEffect(() => {
+    if (!selectedDate || services.length === 0) {
+      setServiceAvailability({});
+      return;
+    }
+    const checkAvailability = async () => {
+      const { data } = await supabase
+        .from('bookings')
+        .select('service_id, booking_time')
+        .eq('booking_date', selectedDate)
+        .neq('status', 'cancelled');
+      const booked = data || [];
+      const availability: Record<string, boolean> = {};
+      services.forEach((s) => {
+        const bookedCount = booked.filter((b: any) => b.service_id === s.id).length;
+        availability[s.id] = bookedCount < TIME_SLOTS.length;
+      });
+      setServiceAvailability(availability);
+    };
+    checkAvailability();
+  }, [selectedDate, services]);
 
   // Load booked slots when date or service changes
   useEffect(() => {
@@ -127,12 +151,17 @@ const BookAppointment = () => {
         <div className="salon-card mb-6">
           <h3 className="font-semibold text-foreground mb-3">Booking Availability Status:</h3>
           <div className="flex flex-col gap-2 text-sm">
-            {services.map((s) => (
-              <div key={s.id} className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
-                <span className="text-foreground">{s.service_name} - Available at this time</span>
-              </div>
-            ))}
+            {services.map((s) => {
+              const isAvailable = !selectedDate || serviceAvailability[s.id] !== false;
+              return (
+                <div key={s.id} className="flex items-center gap-2">
+                  <span className={`w-3 h-3 rounded-full inline-block ${isAvailable ? 'bg-green-500' : 'bg-destructive'}`} />
+                  <span className="text-foreground">
+                    {s.service_name} - {isAvailable ? 'Available' : 'Fully booked'}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
