@@ -1,0 +1,210 @@
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/lib/supabase';
+import DashboardLayout from '@/components/DashboardLayout';
+import { useNavigate } from 'react-router-dom';
+import { Calendar, Clock, CheckCircle } from 'lucide-react';
+
+interface Service {
+  id: string;
+  service_name: string;
+  price: number;
+}
+
+const TIME_SLOTS = [
+  '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+  '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
+  '15:00', '15:30', '16:00', '16:30', '17:00',
+];
+
+const BookAppointment = () => {
+  const { profile } = useAuth();
+  const navigate = useNavigate();
+  const [services, setServices] = useState<Service[]>([]);
+  const [selectedService, setSelectedService] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
+  const [bookedSlots, setBookedSlots] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  // Load services
+  useEffect(() => {
+    const fetchServices = async () => {
+      const { data } = await supabase.from('services').select('*').order('service_name');
+      setServices((data as Service[]) || []);
+    };
+    fetchServices();
+  }, []);
+
+  // Load booked slots when date changes
+  useEffect(() => {
+    if (!selectedDate) return;
+    const fetchBooked = async () => {
+      const { data } = await supabase
+        .from('bookings')
+        .select('booking_time')
+        .eq('booking_date', selectedDate)
+        .neq('status', 'cancelled');
+      setBookedSlots((data || []).map((b: any) => b.booking_time));
+    };
+    fetchBooked();
+    setSelectedTime('');
+  }, [selectedDate]);
+
+  const handleBook = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profile) return;
+    setError('');
+    setLoading(true);
+
+    // Double-check the slot isn't taken
+    const { data: existing } = await supabase
+      .from('bookings')
+      .select('id')
+      .eq('booking_date', selectedDate)
+      .eq('booking_time', selectedTime)
+      .neq('status', 'cancelled')
+      .maybeSingle();
+
+    if (existing) {
+      setError('This time slot is already booked. Please choose another time.');
+      setLoading(false);
+      return;
+    }
+
+    const { error: insertError } = await supabase.from('bookings').insert({
+      client_id: profile.id,
+      service_id: selectedService,
+      booking_date: selectedDate,
+      booking_time: selectedTime,
+      status: 'confirmed',
+    });
+
+    if (insertError) {
+      setError(insertError.message);
+    } else {
+      setSuccess(true);
+    }
+    setLoading(false);
+  };
+
+  if (success) {
+    return (
+      <DashboardLayout>
+        <div className="max-w-md mx-auto text-center animate-fade-in py-12">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 mb-6">
+            <CheckCircle className="w-10 h-10 text-emerald-600" />
+          </div>
+          <h2 className="text-2xl font-display font-bold text-foreground">Booking Confirmed!</h2>
+          <p className="text-muted-foreground mt-2">
+            Your appointment on {new Date(selectedDate).toLocaleDateString('en-KE', { weekday: 'long', month: 'long', day: 'numeric' })} at {selectedTime} has been booked.
+          </p>
+          <button onClick={() => navigate('/client')} className="salon-btn-primary mt-6">
+            Back to Dashboard
+          </button>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  const today = new Date().toISOString().split('T')[0];
+
+  return (
+    <DashboardLayout>
+      <div className="max-w-2xl mx-auto animate-fade-in">
+        <h1 className="text-2xl font-display font-bold text-foreground mb-6">Book an Appointment</h1>
+
+        <form onSubmit={handleBook} className="space-y-6">
+          {error && (
+            <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">{error}</div>
+          )}
+
+          {/* Service Selection */}
+          <div className="salon-card">
+            <h2 className="text-lg font-display font-semibold text-foreground mb-4">1. Choose a Service</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {services.map((s) => (
+                <button
+                  type="button"
+                  key={s.id}
+                  onClick={() => setSelectedService(s.id)}
+                  className={`p-4 rounded-lg border text-left transition-all ${
+                    selectedService === s.id
+                      ? 'border-primary bg-primary/5 ring-2 ring-primary/20'
+                      : 'border-border hover:border-primary/50'
+                  }`}
+                >
+                  <p className="font-medium text-foreground">{s.service_name}</p>
+                  <p className="text-sm text-primary font-semibold mt-1">KSh {s.price}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Date Selection */}
+          <div className="salon-card">
+            <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-primary" />
+              2. Choose a Date
+            </h2>
+            <input
+              type="date"
+              className="salon-input"
+              min={today}
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              required
+            />
+          </div>
+
+          {/* Time Selection */}
+          {selectedDate && (
+            <div className="salon-card">
+              <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+                <Clock className="w-5 h-5 text-primary" />
+                3. Choose a Time
+              </h2>
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                {TIME_SLOTS.map((slot) => {
+                  const isBooked = bookedSlots.includes(slot);
+                  return (
+                    <button
+                      type="button"
+                      key={slot}
+                      disabled={isBooked}
+                      onClick={() => setSelectedTime(slot)}
+                      className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-all ${
+                        isBooked
+                          ? 'bg-muted text-muted-foreground/40 cursor-not-allowed line-through'
+                          : selectedTime === slot
+                          ? 'salon-gradient text-primary-foreground'
+                          : 'border border-border text-foreground hover:border-primary/50'
+                      }`}
+                    >
+                      {slot}
+                    </button>
+                  );
+                })}
+              </div>
+              {bookedSlots.length > 0 && (
+                <p className="text-xs text-muted-foreground mt-3">Crossed-out slots are already booked.</p>
+              )}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="salon-btn-primary w-full"
+            disabled={loading || !selectedService || !selectedDate || !selectedTime}
+          >
+            {loading ? 'Booking...' : 'Confirm Booking'}
+          </button>
+        </form>
+      </div>
+    </DashboardLayout>
+  );
+};
+
+export default BookAppointment;
