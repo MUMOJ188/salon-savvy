@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, Clock, CheckCircle } from 'lucide-react';
+import { Calendar, Clock, CheckCircle, Phone, Mail, MapPin, Instagram, Facebook, Twitter } from 'lucide-react';
 
 interface Service {
   id: string;
