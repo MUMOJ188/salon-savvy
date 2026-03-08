@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Scissors } from 'lucide-react';
 import salonBg from '@/assets/salon-bg.jpg';
+import Footer from '@/components/Footer';
 
 const Login = () => {
   const [email, setEmail] = useState('');

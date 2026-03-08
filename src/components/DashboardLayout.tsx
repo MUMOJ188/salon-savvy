@@ -100,6 +100,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       <main className="container py-8 pb-24 md:pb-8">
         {children}
       </main>
+
+      <Footer />
     </div>
   );
 };
