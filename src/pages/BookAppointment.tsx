@@ -156,7 +156,7 @@ const BookAppointment = () => {
               return (
                 <div key={s.id} className="flex items-center gap-2">
                   <span className={`w-3 h-3 rounded-full inline-block ${isAvailable ? 'bg-green-500' : 'bg-destructive'}`} />
-                  <span className="text-foreground">
+                  <span className="text-white">
                     {s.service_name} - {isAvailable ? 'Available' : 'Fully booked'}
                   </span>
                 </div>
