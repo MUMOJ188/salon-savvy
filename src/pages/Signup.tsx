@@ -5,6 +5,7 @@ import { Scissors } from 'lucide-react';
 
 const Signup = () => {
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<'client' | 'admin'>('client');
   const [password, setPassword] = useState('');
@@ -29,7 +30,7 @@ const Signup = () => {
     }
 
     setLoading(true);
-    const { error } = await signUp(email, password, name, '', role);
+    const { error } = await signUp(email, password, name, phone, role);
     if (error) {
       setError(error.message);
     } else {
@@ -81,6 +82,11 @@ const Signup = () => {
             <div>
               <label className="salon-label">Email</label>
               <input type="email" className="salon-input mt-1.5" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </div>
+
+            <div>
+              <label className="salon-label">Phone Number</label>
+              <input type="tel" className="salon-input mt-1.5" placeholder="+254 700 000000" value={phone} onChange={(e) => setPhone(e.target.value)} required />
             </div>
 
             <div>
