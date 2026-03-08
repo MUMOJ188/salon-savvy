@@ -13,7 +13,8 @@ interface Booking {
   services: { service_name: string } | null;
 }
 
-const navigate = useNavigate();
+const AdminDashboard = () => {
+  const navigate = useNavigate();
   const [todayBookings, setTodayBookings] = useState<Booking[]>([]);
   const [stats, setStats] = useState({ total: 0, today: 0, clients: 0 });
   const [loading, setLoading] = useState(true);
