@@ -79,15 +79,17 @@ const ClientAppointments = () => {
         <div className="salon-card mb-6">
           <h2 className="text-lg font-display font-semibold text-foreground mb-4">Upcoming</h2>
           {loading ? (
-            <p className="text-muted-foreground text-sm">Loading...</p>
+            <div className="flex items-center justify-center py-8">
+              <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
           ) : upcoming.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-4">No upcoming appointments.</p>
+            <p className="text-muted-foreground text-sm py-6 font-medium text-center">No upcoming appointments.</p>
           ) : (
             <div className="space-y-3">
               {upcoming.map((b) => (
-                <div key={b.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-secondary/50 gap-3">
+                <div key={b.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl bg-secondary/50 border border-border/50 gap-3 transition-all duration-200 hover:shadow-md">
                   <div>
-                    <p className="font-medium text-foreground">{b.services?.service_name}</p>
+                    <p className="font-semibold text-foreground">{b.services?.service_name}</p>
                     <p className="text-sm text-muted-foreground">
                       {new Date(b.booking_date).toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric' })} at {b.booking_time}
                     </p>
@@ -110,13 +112,13 @@ const ClientAppointments = () => {
             History
           </h2>
           {past.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-4">No past appointments.</p>
+            <p className="text-muted-foreground text-sm py-6 font-medium text-center">No past appointments.</p>
           ) : (
             <div className="space-y-3">
               {past.map((b) => (
-                <div key={b.id} className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
+                <div key={b.id} className="flex items-center justify-between p-4 rounded-xl bg-muted/50 border border-border/30 transition-all duration-200">
                   <div>
-                    <p className="font-medium text-foreground">{b.services?.service_name}</p>
+                    <p className="font-semibold text-foreground">{b.services?.service_name}</p>
                     <p className="text-sm text-muted-foreground">
                       {new Date(b.booking_date).toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric' })} at {b.booking_time}
                     </p>

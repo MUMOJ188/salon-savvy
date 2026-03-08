@@ -45,6 +45,12 @@ const AdminDashboard = () => {
     fetchData();
   }, []);
 
+  const statCards = [
+    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
+    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent' },
+    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
+  ];
+
   return (
     <DashboardLayout>
       <div className="animate-fade-in">
@@ -52,18 +58,14 @@ const AdminDashboard = () => {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-          {[
-            { label: "Today's Appointments", value: stats.today, icon: Calendar, color: 'text-primary' },
-            { label: 'Total Bookings', value: stats.total, icon: TrendingUp, color: 'text-emerald-600' },
-            { label: 'Registered Clients', value: stats.clients, icon: Users, color: 'text-blue-600' },
-          ].map((s) => (
+          {statCards.map((s) => (
             <div key={s.label} className="salon-card flex items-center gap-4">
-              <div className={`w-12 h-12 rounded-lg bg-secondary flex items-center justify-center ${s.color}`}>
-                <s.icon className="w-6 h-6" />
+              <div className={`w-14 h-14 rounded-xl ${s.bgClass} flex items-center justify-center`}>
+                <s.icon className={`w-7 h-7 ${s.iconClass}`} />
               </div>
               <div>
-                <p className="text-2xl font-bold text-foreground">{loading ? '...' : s.value}</p>
-                <p className="text-sm text-muted-foreground">{s.label}</p>
+                <p className="text-3xl font-bold text-foreground">{loading ? '...' : s.value}</p>
+                <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
               </div>
             </div>
           ))}
@@ -76,29 +78,31 @@ const AdminDashboard = () => {
             Today's Schedule
           </h2>
           {loading ? (
-            <p className="text-muted-foreground text-sm">Loading...</p>
+            <div className="flex items-center justify-center py-8">
+              <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
           ) : todayBookings.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-6 text-center">No appointments today.</p>
+            <p className="text-muted-foreground text-sm py-8 text-center font-medium">No appointments today.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left">
-                    <th className="pb-3 text-muted-foreground font-medium">Time</th>
-                    <th className="pb-3 text-muted-foreground font-medium">Client</th>
-                    <th className="pb-3 text-muted-foreground font-medium">Phone</th>
-                    <th className="pb-3 text-muted-foreground font-medium">Service</th>
-                    <th className="pb-3 text-muted-foreground font-medium">Status</th>
+                  <tr className="border-b">
+                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Time</th>
+                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Client</th>
+                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Phone</th>
+                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Service</th>
+                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {todayBookings.map((b) => (
-                    <tr key={b.id} className="border-b last:border-0">
-                      <td className="py-3 font-medium text-foreground">{b.booking_time}</td>
-                      <td className="py-3 text-foreground">{b.users?.name || 'N/A'}</td>
-                      <td className="py-3 text-muted-foreground">{b.users?.phone || 'N/A'}</td>
-                      <td className="py-3 text-foreground">{b.services?.service_name || 'N/A'}</td>
-                      <td className="py-3">
+                    <tr key={b.id} className="border-b last:border-0 hover:bg-secondary/30 transition-colors">
+                      <td className="py-4 font-semibold text-foreground">{b.booking_time}</td>
+                      <td className="py-4 text-foreground">{b.users?.name || 'N/A'}</td>
+                      <td className="py-4 text-muted-foreground">{b.users?.phone || 'N/A'}</td>
+                      <td className="py-4 text-foreground font-medium">{b.services?.service_name || 'N/A'}</td>
+                      <td className="py-4">
                         <span className="salon-badge-confirmed">{b.status}</span>
                       </td>
                     </tr>

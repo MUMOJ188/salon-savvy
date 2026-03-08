@@ -3,7 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, Plus } from 'lucide-react';
+import { Calendar, Clock, Plus, Sparkles } from 'lucide-react';
 
 interface Booking {
   id: string;
@@ -40,17 +40,21 @@ const ClientDashboard = () => {
   return (
     <DashboardLayout>
       <div className="animate-fade-in">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-display font-bold text-foreground">
-              Welcome, {profile?.name?.split(' ')[0]}!
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">Manage your salon appointments</p>
+        {/* Welcome banner */}
+        <div className="salon-gradient-burgundy rounded-2xl p-6 mb-8 shadow-lg">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-display font-bold text-burgundy-foreground flex items-center gap-2">
+                <Sparkles className="w-6 h-6 text-primary" />
+                Welcome, {profile?.name?.split(' ')[0]}!
+              </h1>
+              <p className="text-burgundy-foreground/70 text-sm mt-1">Manage your salon appointments</p>
+            </div>
+            <Link to="/client/book" className="salon-btn-primary shadow-lg">
+              <Plus className="w-4 h-4" />
+              Book Now
+            </Link>
           </div>
-          <Link to="/client/book" className="salon-btn-primary">
-            <Plus className="w-4 h-4" />
-            Book Now
-          </Link>
         </div>
 
         {/* Upcoming Appointments */}
@@ -61,19 +65,21 @@ const ClientDashboard = () => {
           </h2>
 
           {loading ? (
-            <p className="text-muted-foreground text-sm">Loading...</p>
+            <div className="flex items-center justify-center py-8">
+              <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
           ) : upcomingBookings.length === 0 ? (
-            <div className="text-center py-8">
-              <Clock className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
-              <p className="text-muted-foreground">No upcoming appointments</p>
-              <Link to="/client/book" className="salon-btn-primary mt-4 inline-flex">Book an Appointment</Link>
+            <div className="text-center py-10">
+              <Clock className="w-14 h-14 text-muted-foreground/20 mx-auto mb-4" />
+              <p className="text-muted-foreground font-medium">No upcoming appointments</p>
+              <Link to="/client/book" className="salon-btn-primary mt-5 inline-flex">Book an Appointment</Link>
             </div>
           ) : (
             <div className="space-y-3">
               {upcomingBookings.map((b) => (
-                <div key={b.id} className="flex items-center justify-between p-4 rounded-lg bg-secondary/50">
+                <div key={b.id} className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 border border-border/50 transition-all duration-200 hover:shadow-md">
                   <div>
-                    <p className="font-medium text-foreground">{b.services?.service_name}</p>
+                    <p className="font-semibold text-foreground">{b.services?.service_name}</p>
                     <p className="text-sm text-muted-foreground">
                       {new Date(b.booking_date).toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric' })} at {b.booking_time}
                     </p>
@@ -82,7 +88,7 @@ const ClientDashboard = () => {
                     <span className={b.status === 'confirmed' ? 'salon-badge-confirmed' : 'salon-badge-pending'}>
                       {b.status}
                     </span>
-                    <span className="text-sm font-medium text-foreground">KSh {b.services?.price}</span>
+                    <span className="text-sm font-bold text-foreground">KSh {b.services?.price}</span>
                   </div>
                 </div>
               ))}

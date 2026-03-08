@@ -84,16 +84,18 @@ const AdminServices = () => {
 
         <div className="salon-card">
           {loading ? (
-            <p className="text-muted-foreground text-sm py-6 text-center">Loading...</p>
+            <div className="flex items-center justify-center py-8">
+              <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
           ) : services.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-6 text-center">No services yet. Add your first service!</p>
+            <p className="text-muted-foreground text-sm py-8 text-center font-medium">No services yet. Add your first service!</p>
           ) : (
             <div className="space-y-3">
               {services.map((s) => (
-                <div key={s.id} className="flex items-center justify-between p-4 rounded-lg bg-secondary/50">
+                <div key={s.id} className="flex items-center justify-between p-4 rounded-xl bg-secondary/50 border border-border/50 transition-all duration-200 hover:shadow-md">
                   <div>
-                    <p className="font-medium text-foreground">{s.service_name}</p>
-                    <p className="text-sm text-primary font-semibold">KSh {s.price}</p>
+                    <p className="font-semibold text-foreground">{s.service_name}</p>
+                    <p className="text-sm text-primary font-bold">KSh {s.price}</p>
                   </div>
                   <div className="flex gap-2">
                     <button onClick={() => handleEdit(s)} className="salon-btn-ghost"><Edit className="w-4 h-4" /></button>

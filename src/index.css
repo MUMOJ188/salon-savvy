@@ -2,76 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 40 33% 97%;
-    --foreground: 20 20% 12%;
+    --background: 340 30% 96%;
+    --foreground: 340 40% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 20% 12%;
+    --card-foreground: 340 40% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 20% 12%;
+    --popover-foreground: 340 40% 10%;
 
-    --primary: 36 80% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 78 62% 52%;
+    --primary-foreground: 340 40% 10%;
 
-    --secondary: 30 20% 92%;
-    --secondary-foreground: 20 20% 12%;
+    --secondary: 340 20% 92%;
+    --secondary-foreground: 340 40% 10%;
 
-    --muted: 30 15% 93%;
-    --muted-foreground: 20 10% 45%;
+    --muted: 340 12% 92%;
+    --muted-foreground: 340 10% 45%;
 
-    --accent: 36 60% 45%;
+    --accent: 340 55% 22%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 15% 88%;
-    --input: 30 15% 88%;
-    --ring: 36 80% 50%;
+    --border: 340 15% 88%;
+    --input: 340 15% 85%;
+    --ring: 78 62% 52%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 340 55% 18%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 78 62% 52%;
+    --sidebar-primary-foreground: 340 40% 10%;
+    --sidebar-accent: 340 40% 25%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 340 30% 25%;
+    --sidebar-ring: 78 62% 52%;
 
-    --success: 142 60% 40%;
-    --success-foreground: 0 0% 100%;
+    --success: 78 62% 42%;
+    --success-foreground: 340 40% 10%;
+
+    --burgundy: 340 55% 18%;
+    --burgundy-foreground: 0 0% 100%;
+    --lime: 78 62% 52%;
+    --lime-foreground: 340 40% 10%;
 
     --font-display: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
   }
 
   .dark {
-    --background: 20 20% 8%;
-    --foreground: 40 20% 95%;
-    --card: 20 15% 12%;
-    --card-foreground: 40 20% 95%;
-    --popover: 20 15% 12%;
-    --popover-foreground: 40 20% 95%;
-    --primary: 36 80% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 20 15% 18%;
-    --secondary-foreground: 40 20% 95%;
-    --muted: 20 10% 20%;
-    --muted-foreground: 30 10% 60%;
-    --accent: 36 60% 45%;
+    --background: 340 40% 6%;
+    --foreground: 0 0% 95%;
+    --card: 340 35% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 340 35% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 78 62% 52%;
+    --primary-foreground: 340 40% 10%;
+    --secondary: 340 25% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 340 15% 15%;
+    --muted-foreground: 340 10% 55%;
+    --accent: 340 55% 22%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
-    --border: 20 10% 22%;
-    --input: 20 10% 22%;
-    --ring: 36 80% 50%;
+    --border: 340 15% 18%;
+    --input: 340 15% 18%;
+    --ring: 78 62% 52%;
+
+    --burgundy: 340 55% 18%;
+    --burgundy-foreground: 0 0% 100%;
+    --lime: 78 62% 52%;
+    --lime-foreground: 340 40% 10%;
   }
 }
 
@@ -92,43 +102,47 @@
 
 @layer components {
   .salon-gradient {
-    background: linear-gradient(135deg, hsl(36 80% 50%), hsl(28 70% 45%));
+    background: linear-gradient(135deg, hsl(78 62% 52%), hsl(78 55% 45%));
+  }
+
+  .salon-gradient-burgundy {
+    background: linear-gradient(135deg, hsl(340 55% 18%), hsl(340 45% 25%));
   }
 
   .salon-card {
-    @apply bg-card rounded-lg border shadow-sm p-6 transition-shadow hover:shadow-md;
+    @apply bg-card rounded-xl border shadow-sm p-6 transition-all duration-300 hover:shadow-lg;
   }
 
   .salon-input {
-    @apply flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200;
   }
 
   .salon-label {
-    @apply text-sm font-medium text-foreground;
+    @apply text-sm font-semibold text-foreground;
   }
 
   .salon-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium salon-gradient text-primary-foreground transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold salon-gradient text-lime-foreground shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .salon-btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-foreground bg-background transition-all hover:bg-secondary active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-border px-6 py-3 text-sm font-semibold text-foreground bg-background transition-all duration-200 hover:bg-secondary hover:border-primary/30 active:scale-[0.97];
   }
 
   .salon-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-all hover:bg-secondary hover:text-foreground;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground;
   }
 
   .salon-btn-destructive {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium bg-destructive text-destructive-foreground transition-all hover:opacity-90 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold bg-destructive text-destructive-foreground shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 active:scale-[0.97];
   }
 
   .salon-badge {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase;
   }
 
   .salon-badge-confirmed {
-    @apply salon-badge bg-emerald-100 text-emerald-700;
+    @apply salon-badge bg-primary/15 text-primary;
   }
 
   .salon-badge-pending {
@@ -136,6 +150,6 @@
   }
 
   .salon-badge-cancelled {
-    @apply salon-badge bg-red-100 text-red-700;
+    @apply salon-badge bg-destructive/10 text-destructive;
   }
 }
