@@ -88,7 +88,27 @@ const Signup = () => {
               <input type="password" className="salon-input mt-1" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
 
+            {/* Role Selection */}
             <div>
+              <label className="salon-label">Select Role</label>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setRole('client')}
+                  className={`rounded-lg border p-3 text-sm font-medium transition-all ${role === 'client' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
+                >
+                  Client
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRole('admin')}
+                  className={`rounded-lg border p-3 text-sm font-medium transition-all ${role === 'admin' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
+                >
+                  Admin
+                </button>
+              </div>
+            </div>
+
               <label className="salon-label">Repeat Password</label>
               <input type="password" className="salon-input mt-1" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
             </div>
