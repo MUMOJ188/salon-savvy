@@ -34,14 +34,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   // Fetch user profile from the users table
-  const fetchProfile = async (userId: string) => {
+  const fetchProfile = async (user: User) => {
     const { data, error } = await supabase
       .from('users')
       .select('*')
-      .eq('id', userId)
+      .eq('id', user.id)
       .single();
     if (!error && data) {
       setProfile(data as UserProfile);
+    } else {
+      // Fallback to user_metadata if RLS or table issues
+      const meta = user.user_metadata;
+      if (meta) {
+        setProfile({
+          id: user.id,
+          name: meta.name || '',
+          email: meta.email || user.email || '',
+          phone: meta.phone || '',
+          role: meta.role || 'client',
+        });
+      }
     }
   };
 
