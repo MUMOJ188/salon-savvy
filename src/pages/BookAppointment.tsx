@@ -38,20 +38,24 @@ const BookAppointment = () => {
     fetchServices();
   }, []);
 
-  // Load booked slots when date changes
+  // Load booked slots when date or service changes
   useEffect(() => {
-    if (!selectedDate) return;
+    if (!selectedDate || !selectedService) {
+      setBookedSlots([]);
+      return;
+    }
     const fetchBooked = async () => {
       const { data } = await supabase
         .from('bookings')
         .select('booking_time')
         .eq('booking_date', selectedDate)
+        .eq('service_id', selectedService)
         .neq('status', 'cancelled');
       setBookedSlots((data || []).map((b: any) => b.booking_time));
     };
     fetchBooked();
     setSelectedTime('');
-  }, [selectedDate]);
+  }, [selectedDate, selectedService]);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
