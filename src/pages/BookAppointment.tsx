@@ -186,7 +186,7 @@ const BookAppointment = () => {
           </div>
 
           {/* Time Selection */}
-          {selectedDate && (
+          {selectedDate && selectedService && (
             <div className="salon-card">
               <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-primary" />
