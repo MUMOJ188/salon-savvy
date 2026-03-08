@@ -1,1 +1,4 @@
 project_id = "yucbevobetnmxofngvee"
+
+[functions.send-reminders]
+verify_jwt = false
