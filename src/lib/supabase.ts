@@ -1,10 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL ?? '';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '';
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.error('Missing Supabase environment variables. Check VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.');
-}
+const supabaseUrl = 'https://wahqpluhplvutkqhuszf.supabase.co';
+const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhaHFwbHVocGx2dXRrcWh1c3pmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5NjQ1NTQsImV4cCI6MjA4ODU0MDU1NH0.Ep8UyqOKKzDeGvVdDI2nWqyKfONE942fAwLld7CoKEo';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
