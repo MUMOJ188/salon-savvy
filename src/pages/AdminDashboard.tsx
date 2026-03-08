@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
-import { Calendar, Users, Clock, TrendingUp } from 'lucide-react';
+import ReportModal from '@/components/admin/ReportModal';
+import { Calendar, Users, Clock, TrendingUp, FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface Booking {
   id: string;
