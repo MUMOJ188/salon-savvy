@@ -46,10 +46,12 @@ const AdminDashboard = () => {
     fetchData();
   }, []);
 
+  const navigate = useNavigate();
+
   const statCards = [
-    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
-    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent' },
-    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
+    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary', link: null },
+    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent', link: null },
+    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary', link: '/admin/clients' },
   ];
 
   return (
