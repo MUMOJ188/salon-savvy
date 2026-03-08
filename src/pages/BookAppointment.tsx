@@ -114,7 +114,29 @@ const BookAppointment = () => {
   return (
     <DashboardLayout>
       <div className="max-w-2xl mx-auto animate-fade-in">
-        <h1 className="text-2xl font-display font-bold text-foreground mb-6">Book an Appointment</h1>
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-display font-bold text-foreground">Contact & Booking</h1>
+          <p className="text-muted-foreground mt-2">Book your beauty experience with us</p>
+        </div>
+
+        {/* Booking Availability Status */}
+        <div className="salon-card mb-6">
+          <h3 className="font-semibold text-foreground mb-3">Booking Availability Status:</h3>
+          <div className="flex flex-col gap-2 text-sm">
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-primary inline-block" />
+              <span className="text-foreground">Available - Salonist free at this time</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-destructive inline-block" />
+              <span className="text-foreground">Unavailable - Time slot already booked</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
+              <span className="text-foreground">No Stylist - No salonist available at this time</span>
+            </div>
+          </div>
+        </div>
 
         <form onSubmit={handleBook} className="space-y-6">
           {error && (
@@ -177,7 +199,7 @@ const BookAppointment = () => {
                       onClick={() => setSelectedTime(slot)}
                       className={`py-2.5 px-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
                         isBooked
-                          ? 'bg-muted text-muted-foreground/40 cursor-not-allowed line-through'
+                          ? 'bg-destructive/10 text-destructive/60 cursor-not-allowed line-through'
                           : selectedTime === slot
                           ? 'salon-gradient text-primary-foreground shadow-md'
                           : 'border-2 border-border text-foreground hover:border-primary/40'
@@ -189,7 +211,9 @@ const BookAppointment = () => {
                 })}
               </div>
               {bookedSlots.length > 0 && (
-                <p className="text-xs text-muted-foreground mt-3">Crossed-out slots are already booked.</p>
+                <p className="text-xs text-muted-foreground mt-3">
+                  <span className="text-destructive">●</span> Crossed-out slots are already booked.
+                </p>
               )}
             </div>
           )}
