@@ -26,12 +26,14 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-background">
-      {/* Left panel - background image */}
-      <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-12 overflow-hidden">
-        <img src={salonBg} alt="Salon interior" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-burgundy/70" />
-        <div className="text-center max-w-md relative z-10">
+    <div className="min-h-screen flex relative">
+      {/* Full-page background image */}
+      <img src={salonBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-burgundy/60" />
+
+      {/* Left panel - branding (desktop) */}
+      <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-12 z-10">
+        <div className="text-center max-w-md">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl salon-gradient mb-6 shadow-xl">
             <Scissors className="w-10 h-10 text-primary-foreground" />
           </div>
@@ -43,7 +45,7 @@ const Login = () => {
       </div>
 
       {/* Right panel - form */}
-      <div className="flex-1 flex items-center justify-center px-4 py-8">
+      <div className="flex-1 flex items-center justify-center px-4 py-8 relative z-10">
         <div className="w-full max-w-md animate-fade-in">
           {/* Mobile logo */}
           <div className="text-center mb-8 lg:hidden">
