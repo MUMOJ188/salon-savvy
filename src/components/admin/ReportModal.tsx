@@ -25,6 +25,19 @@ const ReportModal: React.FC<ReportModalProps> = ({ open, onClose, period }) => {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<ReportData | null>(null);
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
+  const reportRef = useRef<HTMLDivElement>(null);
+
+  const handleDownloadPdf = () => {
+    if (!reportRef.current) return;
+    const opt = {
+      margin: [10, 10, 10, 10],
+      filename: `Smart_Salon_${periodLabel}_Report_${new Date().toISOString().split('T')[0]}.pdf`,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
+    };
+    html2pdf().set(opt).from(reportRef.current).save();
+  };
 
   useEffect(() => {
     if (!open) return;
