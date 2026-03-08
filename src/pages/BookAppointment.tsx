@@ -253,6 +253,33 @@ const BookAppointment = () => {
             {loading ? 'Booking...' : 'Confirm Booking'}
           </button>
         </form>
+
+        {/* Footer Section */}
+        <div className="mt-10 rounded-2xl overflow-hidden" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 50%, #C05A00 100%)' }}>
+          <div className="px-8 pt-8 pb-4">
+            <div className="flex flex-wrap justify-between text-sm text-white/80 border-b border-white/20 pb-4 mb-4">
+              <div className="flex gap-6">
+                <span className="hover:text-white cursor-pointer">Services</span>
+                <span className="hover:text-white cursor-pointer">About Us</span>
+                <span className="hover:text-white cursor-pointer">Contact</span>
+              </div>
+              <div className="flex gap-6">
+                <span className="hover:text-white cursor-pointer">Hours</span>
+                <span className="hover:text-white cursor-pointer">Location</span>
+                <span className="hover:text-white cursor-pointer">Policy</span>
+              </div>
+            </div>
+            <div className="flex justify-center gap-6 py-4">
+              <a href="#" className="text-white/80 hover:text-white transition-colors"><Instagram className="w-5 h-5" /></a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors"><Facebook className="w-5 h-5" /></a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors"><Twitter className="w-5 h-5" /></a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors"><Phone className="w-5 h-5" /></a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors"><Mail className="w-5 h-5" /></a>
+              <a href="#" className="text-white/80 hover:text-white transition-colors"><MapPin className="w-5 h-5" /></a>
+            </div>
+            <p className="text-center text-white/50 text-xs pt-2 pb-4">© 2026 Smart Salon. All rights reserved.</p>
+          </div>
+        </div>
       </div>
     </DashboardLayout>
   );
