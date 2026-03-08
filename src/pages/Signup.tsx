@@ -109,6 +109,7 @@ const Signup = () => {
               </div>
             </div>
 
+            <div>
               <label className="salon-label">Repeat Password</label>
               <input type="password" className="salon-input mt-1" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
             </div>
