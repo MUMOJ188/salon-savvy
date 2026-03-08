@@ -48,9 +48,9 @@ const AdminDashboard = () => {
   }, []);
 
   const statCards = [
-    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
-    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent' },
-    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
+    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary', link: '/admin/appointments' },
+    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent', link: '/admin/appointments' },
+    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary', link: '/admin/clients' },
   ];
 
   return (
