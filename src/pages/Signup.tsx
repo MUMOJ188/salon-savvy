@@ -6,14 +6,13 @@ import { Scissors } from 'lucide-react';
 const Signup = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [role, setRole] = useState<'client' | 'admin'>('client');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const { signUp } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,11 +28,12 @@ const Signup = () => {
     }
 
     setLoading(true);
-    const { error } = await signUp(email, password, name, phone, role);
+    const { error } = await signUp(email, password, name, '', 'client');
     if (error) {
       setError(error.message);
     } else {
       setSuccess(true);
+      setTimeout(() => navigate('/'), 3000);
     }
     setLoading(false);
   };
@@ -45,8 +45,8 @@ const Signup = () => {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 mb-4">
             <span className="text-2xl">✓</span>
           </div>
-          <h2 className="text-2xl font-display font-bold text-foreground">Account Created!</h2>
-          <p className="text-muted-foreground mt-2">Please check your email to confirm your account, then sign in.</p>
+          <h2 className="text-2xl font-display font-bold text-foreground">Account created successfully.</h2>
+          <p className="text-muted-foreground mt-2">Please login. Redirecting...</p>
           <Link to="/" className="salon-btn-primary mt-6 inline-flex">
             Go to Login
           </Link>
@@ -83,38 +83,12 @@ const Signup = () => {
             </div>
 
             <div>
-              <label className="salon-label">Phone Number</label>
-              <input type="tel" className="salon-input mt-1" placeholder="+254 700 000000" value={phone} onChange={(e) => setPhone(e.target.value)} required />
-            </div>
-
-            {/* Role Selection */}
-            <div>
-              <label className="salon-label">I am a</label>
-              <div className="grid grid-cols-2 gap-3 mt-2">
-                <button
-                  type="button"
-                  onClick={() => setRole('client')}
-                  className={`rounded-lg border p-3 text-sm font-medium transition-all ${role === 'client' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
-                >
-                  Client
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setRole('admin')}
-                  className={`rounded-lg border p-3 text-sm font-medium transition-all ${role === 'admin' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
-                >
-                  Salon Admin
-                </button>
-              </div>
-            </div>
-
-            <div>
               <label className="salon-label">Password</label>
               <input type="password" className="salon-input mt-1" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
 
             <div>
-              <label className="salon-label">Confirm Password</label>
+              <label className="salon-label">Repeat Password</label>
               <input type="password" className="salon-input mt-1" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
             </div>
 
