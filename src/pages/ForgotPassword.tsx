@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Scissors } from 'lucide-react';
+import Footer from '@/components/Footer';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
