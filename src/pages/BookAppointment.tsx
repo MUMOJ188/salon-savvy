@@ -26,6 +26,7 @@ const BookAppointment = () => {
   const [selectedTime, setSelectedTime] = useState('');
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
   const [serviceAvailability, setServiceAvailability] = useState<Record<string, boolean>>({});
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
