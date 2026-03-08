@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { X, FileText, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import html2pdf from 'html2pdf.js';
 
 interface ReportData {
   totalBookings: number;
@@ -24,6 +25,18 @@ const ReportModal: React.FC<ReportModalProps> = ({ open, onClose, period }) => {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<ReportData | null>(null);
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
+  const reportRef = useRef<HTMLDivElement>(null);
+
+  const handleDownloadPdf = () => {
+    if (!reportRef.current) return;
+    html2pdf().set({
+      margin: [10, 10, 10, 10] as [number, number, number, number],
+      filename: `Smart_Salon_${periodLabel}_Report_${new Date().toISOString().split('T')[0]}.pdf`,
+      image: { type: 'jpeg' as const, quality: 0.98 },
+      html2canvas: { scale: 2 },
+      jsPDF: { unit: 'mm' as const, format: 'a4' as const, orientation: 'portrait' as const },
+    }).from(reportRef.current).save();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -128,17 +141,27 @@ const ReportModal: React.FC<ReportModalProps> = ({ open, onClose, period }) => {
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
-            <FileText className="w-5 h-5 text-primary" />
-            {periodLabel} Report
-          </h2>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary transition-colors">
-            <X className="w-5 h-5 text-muted-foreground" />
-          </button>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
+              <FileText className="w-5 h-5 text-primary" />
+              {periodLabel} Report
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            {!loading && data && (
+              <Button size="sm" variant="outline" className="gap-2" onClick={handleDownloadPdf}>
+                <Download className="w-4 h-4" />
+                Download PDF
+              </Button>
+            )}
+            <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary transition-colors">
+              <X className="w-5 h-5 text-muted-foreground" />
+            </button>
+          </div>
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-6" ref={reportRef}>
           {loading ? (
             <div className="flex items-center justify-center py-12">
               <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
