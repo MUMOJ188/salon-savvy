@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
-import { Calendar, Users, Clock, TrendingUp } from 'lucide-react';
+import ReportModal from '@/components/admin/ReportModal';
+import { Calendar, Users, Clock, TrendingUp, FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface Booking {
   id: string;
@@ -18,6 +20,7 @@ const AdminDashboard = () => {
   const [todayBookings, setTodayBookings] = useState<Booking[]>([]);
   const [stats, setStats] = useState({ total: 0, today: 0, clients: 0 });
   const [loading, setLoading] = useState(true);
+  const [reportPeriod, setReportPeriod] = useState<'daily' | 'weekly' | 'monthly' | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -78,6 +81,28 @@ const AdminDashboard = () => {
 
         </div>
 
+        {/* Generate Reports */}
+        <div className="salon-card mb-8">
+          <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+            <FileText className="w-5 h-5 text-primary" />
+            Generate Reports
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={() => setReportPeriod('daily')} variant="outline" className="gap-2">
+              <FileText className="w-4 h-4" />
+              Daily Report
+            </Button>
+            <Button onClick={() => setReportPeriod('weekly')} variant="outline" className="gap-2">
+              <FileText className="w-4 h-4" />
+              Weekly Report
+            </Button>
+            <Button onClick={() => setReportPeriod('monthly')} variant="outline" className="gap-2">
+              <FileText className="w-4 h-4" />
+              Monthly Report
+            </Button>
+          </div>
+        </div>
+
         {/* Today's Schedule */}
         <div className="salon-card">
           <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
@@ -119,6 +144,13 @@ const AdminDashboard = () => {
             </div>
           )}
         </div>
+
+        {/* Report Modal */}
+        <ReportModal
+          open={reportPeriod !== null}
+          onClose={() => setReportPeriod(null)}
+          period={reportPeriod || 'daily'}
+        />
       </div>
     </DashboardLayout>
   );
