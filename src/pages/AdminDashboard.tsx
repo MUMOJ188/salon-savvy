@@ -20,6 +20,7 @@ const AdminDashboard = () => {
   const [todayBookings, setTodayBookings] = useState<Booking[]>([]);
   const [stats, setStats] = useState({ total: 0, today: 0, clients: 0 });
   const [loading, setLoading] = useState(true);
+  const [reportPeriod, setReportPeriod] = useState<'daily' | 'weekly' | 'monthly' | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
