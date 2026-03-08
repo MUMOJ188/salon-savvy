@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { Scissors } from 'lucide-react';
+import Footer from '@/components/Footer';
 
 const ResetPassword = () => {
   const [password, setPassword] = useState('');
