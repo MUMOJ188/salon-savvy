@@ -55,7 +55,8 @@ const AdminClients = () => {
                   <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Client</th>
                   <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Email</th>
                   <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Phone</th>
-                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Joined</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Role</th>
+                  <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Date Registered</th>
                 </tr>
               </thead>
               <tbody>
@@ -70,7 +71,10 @@ const AdminClients = () => {
                       </div>
                     </td>
                     <td className="py-4 text-muted-foreground">{c.email}</td>
-                    <td className="py-4 text-muted-foreground">{c.phone}</td>
+                    <td className="py-4 text-muted-foreground">{c.phone || '—'}</td>
+                    <td className="py-4">
+                      <span className="inline-block px-2 py-0.5 rounded-full bg-accent/15 text-accent text-xs font-semibold capitalize">{c.role}</span>
+                    </td>
                     <td className="py-4 text-muted-foreground">{new Date(c.created_at).toLocaleDateString('en-KE')}</td>
                   </tr>
                 ))}
