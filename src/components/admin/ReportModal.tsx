@@ -30,7 +30,7 @@ const ReportModal: React.FC<ReportModalProps> = ({ open, onClose, period }) => {
   const handleDownloadPdf = () => {
     if (!reportRef.current) return;
     const opt = {
-      margin: [10, 10, 10, 10],
+      margin: [10, 10, 10, 10] as [number, number, number, number],
       filename: `Smart_Salon_${periodLabel}_Report_${new Date().toISOString().split('T')[0]}.pdf`,
       image: { type: 'jpeg', quality: 0.98 },
       html2canvas: { scale: 2 },
