@@ -34,14 +34,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   // Fetch user profile from the users table
-  const fetchProfile = async (userId: string) => {
+  const fetchProfile = async (user: User) => {
     const { data, error } = await supabase
       .from('users')
       .select('*')
-      .eq('id', userId)
+      .eq('id', user.id)
       .single();
     if (!error && data) {
       setProfile(data as UserProfile);
+    } else {
+      // Fallback to user_metadata if RLS or table issues
+      const meta = user.user_metadata;
+      if (meta) {
+        setProfile({
+          id: user.id,
+          name: meta.name || '',
+          email: meta.email || user.email || '',
+          phone: meta.phone || '',
+          role: meta.role || 'client',
+        });
+      }
     }
   };
 
@@ -50,8 +62,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (session?.user) {
         setUser(session.user);
-        // Use setTimeout to avoid potential deadlocks with Supabase
-        setTimeout(() => fetchProfile(session.user.id), 0);
+        setTimeout(() => fetchProfile(session.user), 0);
       } else {
         setUser(null);
         setProfile(null);
@@ -63,7 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         setUser(session.user);
-        fetchProfile(session.user.id);
+        fetchProfile(session.user);
       }
       setLoading(false);
     });
