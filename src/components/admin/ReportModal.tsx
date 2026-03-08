@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { X, FileText, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import html2pdf from 'html2pdf.js';
 
 interface ReportData {
   totalBookings: number;
