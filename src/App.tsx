@@ -17,7 +17,9 @@ import AdminClients from "./pages/AdminClients";
 import AdminServices from "./pages/AdminServices";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1 } },
+});
 
 // Protected route component
 const ProtectedRoute = ({ children, role }: { children: React.ReactNode; role?: 'admin' | 'client' }) => {
