@@ -73,7 +73,7 @@ const ClientAppointments = () => {
   return (
     <DashboardLayout>
       <div className="animate-fade-in">
-        <h1 className="text-2xl font-display font-bold text-foreground mb-6">My Appointments</h1>
+        <h1 className="text-2xl font-display font-bold text-lime mb-6">My Appointments</h1>
 
         {/* Upcoming */}
         <div className="salon-card mb-6">
