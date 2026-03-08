@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Scissors } from 'lucide-react';
+import salonBg from '@/assets/salon-bg.jpg';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -26,9 +27,11 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex bg-background">
-      {/* Left panel - branding */}
-      <div className="hidden lg:flex lg:w-1/2 salon-gradient-burgundy items-center justify-center p-12">
-        <div className="text-center max-w-md">
+      {/* Left panel - background image */}
+      <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-12 overflow-hidden">
+        <img src={salonBg} alt="Salon interior" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-burgundy/70" />
+        <div className="text-center max-w-md relative z-10">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl salon-gradient mb-6 shadow-xl">
             <Scissors className="w-10 h-10 text-primary-foreground" />
           </div>
