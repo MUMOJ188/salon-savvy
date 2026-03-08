@@ -142,21 +142,21 @@ const BookAppointment = () => {
   return (
     <DashboardLayout>
       <div className="max-w-2xl mx-auto animate-fade-in">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-display font-bold text-foreground">Contact & Booking</h1>
-          <p className="text-muted-foreground mt-2">Book your beauty experience with us</p>
+        <div className="text-center mb-8 rounded-2xl px-6 py-8" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 50%, #C05A00 100%)' }}>
+          <h1 className="text-3xl font-display font-bold text-white">Contact & Booking</h1>
+          <p className="text-white/70 mt-2">Book your beauty experience with us</p>
         </div>
 
         {/* Booking Availability Status */}
-        <div className="salon-card mb-6">
-          <h3 className="font-semibold text-foreground mb-3">Booking Availability Status:</h3>
+        <div className="rounded-2xl mb-6 p-6 text-white" style={{ background: 'linear-gradient(180deg, #C05A00 0%, #7A2E00 100%)' }}>
+          <h3 className="font-semibold mb-3">Booking Availability Status:</h3>
           <div className="flex flex-col gap-2 text-sm">
             {services.map((s) => {
               const isAvailable = !selectedDate || serviceAvailability[s.id] !== false;
               return (
                 <div key={s.id} className="flex items-center gap-2">
                   <span className={`w-3 h-3 rounded-full inline-block ${isAvailable ? 'bg-green-500' : 'bg-destructive'}`} />
-                  <span className="text-foreground">
+                  <span className="text-white">
                     {s.service_name} - {isAvailable ? 'Available' : 'Fully booked'}
                   </span>
                 </div>
