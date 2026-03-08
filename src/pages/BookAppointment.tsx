@@ -142,9 +142,9 @@ const BookAppointment = () => {
   return (
     <DashboardLayout>
       <div className="max-w-2xl mx-auto animate-fade-in">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-display font-bold text-foreground">Contact & Booking</h1>
-          <p className="text-muted-foreground mt-2">Book your beauty experience with us</p>
+        <div className="text-center mb-8 rounded-2xl px-6 py-8" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 50%, #C05A00 100%)' }}>
+          <h1 className="text-3xl font-display font-bold text-white">Contact & Booking</h1>
+          <p className="text-white/70 mt-2">Book your beauty experience with us</p>
         </div>
 
         {/* Booking Availability Status */}
