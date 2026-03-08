@@ -2,6 +2,7 @@ import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useLocation } from 'react-router-dom';
 import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User } from 'lucide-react';
+import Footer from '@/components/Footer';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -99,6 +100,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       <main className="container py-8 pb-24 md:pb-8">
         {children}
       </main>
+
+      <Footer />
     </div>
   );
 };
