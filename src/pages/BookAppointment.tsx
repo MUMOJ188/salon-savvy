@@ -2,14 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
+import CartSection from '@/components/booking/CartSection';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, Clock, CheckCircle, Phone, Mail, MapPin, Instagram, Facebook, Twitter } from 'lucide-react';
+import { Calendar, Clock, CheckCircle, ShoppingCart, Plus, Check } from 'lucide-react';
 
 interface Service {
   id: string;
   service_name: string;
   price: number;
 }
+
+interface CartItem {
+  id: string;
+  service_name: string;
+  price: number;
+  estimated_duration: number;
+}
+
+// Default estimated duration per service (minutes)
+const DEFAULT_DURATION = 30;
 
 const TIME_SLOTS = [
   '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
@@ -21,7 +32,7 @@ const BookAppointment = () => {
   const { profile } = useAuth();
   const navigate = useNavigate();
   const [services, setServices] = useState<Service[]>([]);
-  const [selectedService, setSelectedService] = useState('');
+  const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
@@ -62,53 +73,87 @@ const BookAppointment = () => {
     checkAvailability();
   }, [selectedDate, services]);
 
-  // Load booked slots when date or service changes
+  // Load booked slots for all cart services when date changes
   useEffect(() => {
-    if (!selectedDate || !selectedService) {
+    if (!selectedDate || cart.length === 0) {
       setBookedSlots([]);
       return;
     }
     const fetchBooked = async () => {
+      const cartServiceIds = cart.map((item) => item.id);
       const { data } = await supabase
         .from('bookings')
-        .select('booking_time')
+        .select('booking_time, service_id')
         .eq('booking_date', selectedDate)
-        .eq('service_id', selectedService)
+        .in('service_id', cartServiceIds)
         .neq('status', 'cancelled');
-      setBookedSlots((data || []).map((b: any) => b.booking_time));
+      // A time slot is "booked" if ANY cart service already has that slot taken
+      const slotConflicts = new Set<string>();
+      (data || []).forEach((b: any) => {
+        slotConflicts.add(b.booking_time);
+      });
+      setBookedSlots(Array.from(slotConflicts));
     };
     fetchBooked();
     setSelectedTime('');
-  }, [selectedDate, selectedService]);
+  }, [selectedDate, cart]);
+
+  const isInCart = (serviceId: string) => cart.some((item) => item.id === serviceId);
+
+  const addToCart = (service: Service) => {
+    if (isInCart(service.id)) return;
+    setCart((prev) => [
+      ...prev,
+      {
+        id: service.id,
+        service_name: service.service_name,
+        price: service.price,
+        estimated_duration: DEFAULT_DURATION,
+      },
+    ]);
+  };
+
+  const removeFromCart = (serviceId: string) => {
+    setCart((prev) => prev.filter((item) => item.id !== serviceId));
+  };
+
+  const clearCart = () => {
+    setCart([]);
+    setSelectedTime('');
+  };
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!profile) return;
+    if (!profile || cart.length === 0) return;
     setError('');
     setLoading(true);
 
-    // Double-check the slot isn't taken
+    // Double-check slots aren't taken for any cart service
+    const cartServiceIds = cart.map((item) => item.id);
     const { data: existing } = await supabase
       .from('bookings')
-      .select('id')
+      .select('id, service_id')
       .eq('booking_date', selectedDate)
       .eq('booking_time', selectedTime)
-      .neq('status', 'cancelled')
-      .maybeSingle();
+      .in('service_id', cartServiceIds)
+      .neq('status', 'cancelled');
 
-    if (existing) {
-      setError('This time slot is already booked. Please choose another time.');
+    if (existing && existing.length > 0) {
+      setError('One or more time slots are already booked. Please choose another time.');
       setLoading(false);
       return;
     }
 
-    const { error: insertError } = await supabase.from('bookings').insert({
+    // Insert one booking per cart service
+    const bookings = cart.map((item) => ({
       client_id: profile.id,
-      service_id: selectedService,
+      service_id: item.id,
       booking_date: selectedDate,
       booking_time: selectedTime,
       status: 'confirmed',
-    });
+    }));
+
+    const { error: insertError } = await supabase.from('bookings').insert(bookings);
 
     if (insertError) {
       setError(insertError.message);
@@ -119,6 +164,7 @@ const BookAppointment = () => {
   };
 
   if (success) {
+    const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
     return (
       <DashboardLayout>
         <div className="max-w-md mx-auto text-center animate-fade-in py-12">
@@ -127,8 +173,16 @@ const BookAppointment = () => {
           </div>
           <h2 className="text-2xl font-display font-bold text-foreground">Booking Confirmed!</h2>
           <p className="text-muted-foreground mt-2">
-            Your appointment on {new Date(selectedDate).toLocaleDateString('en-KE', { weekday: 'long', month: 'long', day: 'numeric' })} at {selectedTime} has been booked.
+            {cart.length} service{cart.length > 1 ? 's' : ''} booked on{' '}
+            {new Date(selectedDate).toLocaleDateString('en-KE', { weekday: 'long', month: 'long', day: 'numeric' })}{' '}
+            at {selectedTime}
           </p>
+          <div className="mt-4 text-sm text-muted-foreground space-y-1">
+            {cart.map((item) => (
+              <p key={item.id}>{item.service_name} — KSh {item.price}</p>
+            ))}
+            <p className="font-bold text-foreground mt-2">Total: KSh {totalPrice}</p>
+          </div>
           <button onClick={() => navigate('/client')} className="salon-btn-primary mt-6">
             Back to Dashboard
           </button>
@@ -170,46 +224,75 @@ const BookAppointment = () => {
             <div className="p-3 rounded-xl bg-destructive/10 text-destructive text-sm font-medium">{error}</div>
           )}
 
-          {/* Service Selection */}
+          {/* Service Selection - Add to Cart */}
           <div className="salon-card">
-            <h2 className="text-lg font-display font-semibold text-foreground mb-4">1. Choose a Service</h2>
+            <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+              <ShoppingCart className="w-5 h-5 text-primary" />
+              1. Select Services
+            </h2>
+            <p className="text-sm text-muted-foreground mb-3">Tap services to add them to your cart</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {services.map((s) => (
-                <button
-                  type="button"
-                  key={s.id}
-                  onClick={() => setSelectedService(s.id)}
-                  className={`p-4 rounded-xl border-2 text-left transition-all duration-200 ${
-                    selectedService === s.id
-                      ? 'border-primary bg-primary/10 shadow-md'
-                      : 'border-border hover:border-primary/40 hover:shadow-sm'
-                  }`}
-                >
-                  <p className="font-semibold text-foreground">{s.service_name}</p>
-                  <p className="text-sm text-primary font-bold mt-1">KSh {s.price}</p>
-                </button>
-              ))}
+              {services.map((s) => {
+                const inCart = isInCart(s.id);
+                return (
+                  <button
+                    type="button"
+                    key={s.id}
+                    onClick={() => (inCart ? removeFromCart(s.id) : addToCart(s))}
+                    className={`p-4 rounded-xl border-2 text-left transition-all duration-200 relative ${
+                      inCart
+                        ? 'border-primary bg-primary/10 shadow-md'
+                        : 'border-border hover:border-primary/40 hover:shadow-sm'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <p className="font-semibold text-foreground">{s.service_name}</p>
+                        <p className="text-sm text-primary font-bold mt-1">KSh {s.price}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          ~{DEFAULT_DURATION} min
+                        </p>
+                      </div>
+                      <div
+                        className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
+                          inCart
+                            ? 'bg-primary text-primary-foreground'
+                            : 'border-2 border-border text-muted-foreground'
+                        }`}
+                      >
+                        {inCart ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
+          {/* Cart Section */}
+          <CartSection items={cart} onRemove={removeFromCart} onClear={clearCart} />
+
           {/* Date Selection */}
-          <div className="salon-card">
-            <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-primary" />
-              2. Choose a Date
-            </h2>
-            <input
-              type="date"
-              className="salon-input"
-              min={today}
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              required
-            />
-          </div>
+          {cart.length > 0 && (
+            <div className="salon-card">
+              <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+                <Calendar className="w-5 h-5 text-primary" />
+                2. Choose a Date
+              </h2>
+              <input
+                type="date"
+                className="salon-input"
+                min={today}
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                required
+              />
+            </div>
+          )}
 
           {/* Time Selection */}
-          {selectedDate && selectedService && (
+          {selectedDate && cart.length > 0 && (
             <div className="salon-card">
               <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-primary" />
@@ -248,12 +331,13 @@ const BookAppointment = () => {
           <button
             type="submit"
             className="salon-btn-primary w-full text-base"
-            disabled={loading || !selectedService || !selectedDate || !selectedTime}
+            disabled={loading || cart.length === 0 || !selectedDate || !selectedTime}
           >
-            {loading ? 'Booking...' : 'Confirm Booking'}
+            {loading
+              ? 'Booking...'
+              : `Confirm Booking (${cart.length} service${cart.length !== 1 ? 's' : ''})`}
           </button>
         </form>
-
       </div>
     </DashboardLayout>
   );
