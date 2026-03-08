@@ -8,6 +8,7 @@ interface Client {
   name: string;
   email: string;
   phone: string;
+  role: string;
   created_at: string;
 }
 
