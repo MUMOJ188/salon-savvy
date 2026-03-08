@@ -85,6 +85,11 @@ const Signup = () => {
             </div>
 
             <div>
+              <label className="salon-label">Phone Number</label>
+              <input type="tel" className="salon-input mt-1.5" placeholder="+254 700 000000" value={phone} onChange={(e) => setPhone(e.target.value)} required />
+            </div>
+
+            <div>
               <label className="salon-label">Password</label>
               <input type="password" className="salon-input mt-1.5" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </div>
