@@ -127,12 +127,17 @@ const BookAppointment = () => {
         <div className="salon-card mb-6">
           <h3 className="font-semibold text-foreground mb-3">Booking Availability Status:</h3>
           <div className="flex flex-col gap-2 text-sm">
-            {services.map((s) => (
-              <div key={s.id} className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
-                <span className="text-foreground">{s.service_name} - Available at this time</span>
-              </div>
-            ))}
+            {services.map((s) => {
+              const isAvailable = !selectedDate || serviceAvailability[s.id] !== false;
+              return (
+                <div key={s.id} className="flex items-center gap-2">
+                  <span className={`w-3 h-3 rounded-full inline-block ${isAvailable ? 'bg-green-500' : 'bg-destructive'}`} />
+                  <span className="text-foreground">
+                    {s.service_name} - {isAvailable ? 'Available' : 'Fully booked'}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
