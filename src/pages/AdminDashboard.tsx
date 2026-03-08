@@ -62,7 +62,11 @@ const AdminDashboard = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {statCards.map((s) => (
-            <div key={s.label} className="salon-card flex items-center gap-4">
+            <div
+              key={s.label}
+              className={`salon-card flex items-center gap-4 ${s.link ? 'cursor-pointer hover:ring-2 hover:ring-accent/50 transition-all' : ''}`}
+              onClick={() => s.link && navigate(s.link)}
+            >
               <div className={`w-14 h-14 rounded-xl ${s.bgClass} flex items-center justify-center`}>
                 <s.icon className={`w-7 h-7 ${s.iconClass}`} />
               </div>
