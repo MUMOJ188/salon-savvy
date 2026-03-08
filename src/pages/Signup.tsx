@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Scissors } from 'lucide-react';
+import Footer from '@/components/Footer';
 
 const Signup = () => {
   const [name, setName] = useState('');
