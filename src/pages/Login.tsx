@@ -19,8 +19,8 @@ const Login = () => {
     const { error } = await signIn(email, password);
     if (error) {
       setError(error.message);
-      setLoading(false);
     }
+    setLoading(false);
     // Navigation handled by App.tsx based on profile role
   };
 
