@@ -6,6 +6,7 @@ import { Scissors } from 'lucide-react';
 const Signup = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [role, setRole] = useState<'client' | 'admin'>('client');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -28,7 +29,7 @@ const Signup = () => {
     }
 
     setLoading(true);
-    const { error } = await signUp(email, password, name, '', 'client');
+    const { error } = await signUp(email, password, name, '', role);
     if (error) {
       setError(error.message);
     } else {
@@ -85,6 +86,27 @@ const Signup = () => {
             <div>
               <label className="salon-label">Password</label>
               <input type="password" className="salon-input mt-1" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            </div>
+
+            {/* Role Selection */}
+            <div>
+              <label className="salon-label">Select Role</label>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setRole('client')}
+                  className={`rounded-lg border p-3 text-sm font-medium transition-all ${role === 'client' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
+                >
+                  Client
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRole('admin')}
+                  className={`rounded-lg border p-3 text-sm font-medium transition-all ${role === 'admin' ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:border-primary/50'}`}
+                >
+                  Admin
+                </button>
+              </div>
             </div>
 
             <div>
