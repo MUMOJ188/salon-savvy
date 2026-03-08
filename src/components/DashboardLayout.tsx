@@ -31,7 +31,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 40%, #C05A00 100%)' }}>
       {/* Top Nav */}
       <header className="border-b bg-burgundy sticky top-0 z-30 shadow-lg">
         <div className="container flex items-center justify-between h-16">
