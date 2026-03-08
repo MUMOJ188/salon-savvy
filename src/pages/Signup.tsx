@@ -30,7 +30,7 @@ const Signup = () => {
     }
 
     setLoading(true);
-    const { error } = await signUp(email, password, name, '', role);
+    const { error } = await signUp(email, password, name, phone, role);
     if (error) {
       setError(error.message);
     } else {
