@@ -38,20 +38,24 @@ const BookAppointment = () => {
     fetchServices();
   }, []);
 
-  // Load booked slots when date changes
+  // Load booked slots when date or service changes
   useEffect(() => {
-    if (!selectedDate) return;
+    if (!selectedDate || !selectedService) {
+      setBookedSlots([]);
+      return;
+    }
     const fetchBooked = async () => {
       const { data } = await supabase
         .from('bookings')
         .select('booking_time')
         .eq('booking_date', selectedDate)
+        .eq('service_id', selectedService)
         .neq('status', 'cancelled');
       setBookedSlots((data || []).map((b: any) => b.booking_time));
     };
     fetchBooked();
     setSelectedTime('');
-  }, [selectedDate]);
+  }, [selectedDate, selectedService]);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,7 +128,7 @@ const BookAppointment = () => {
           <h3 className="font-semibold text-foreground mb-3">Booking Availability Status:</h3>
           <div className="flex flex-col gap-2 text-sm">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-primary inline-block" />
+              <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
               <span className="text-foreground">Available - Salonist free at this time</span>
             </div>
             <div className="flex items-center gap-2">
@@ -182,7 +186,7 @@ const BookAppointment = () => {
           </div>
 
           {/* Time Selection */}
-          {selectedDate && (
+          {selectedDate && selectedService && (
             <div className="salon-card">
               <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-primary" />
