@@ -39,6 +39,29 @@ const BookAppointment = () => {
     fetchServices();
   }, []);
 
+  // Check availability per service for selected date
+  useEffect(() => {
+    if (!selectedDate || services.length === 0) {
+      setServiceAvailability({});
+      return;
+    }
+    const checkAvailability = async () => {
+      const { data } = await supabase
+        .from('bookings')
+        .select('service_id, booking_time')
+        .eq('booking_date', selectedDate)
+        .neq('status', 'cancelled');
+      const booked = data || [];
+      const availability: Record<string, boolean> = {};
+      services.forEach((s) => {
+        const bookedCount = booked.filter((b: any) => b.service_id === s.id).length;
+        availability[s.id] = bookedCount < TIME_SLOTS.length;
+      });
+      setServiceAvailability(availability);
+    };
+    checkAvailability();
+  }, [selectedDate, services]);
+
   // Load booked slots when date or service changes
   useEffect(() => {
     if (!selectedDate || !selectedService) {
