@@ -141,13 +141,23 @@ const ReportModal: React.FC<ReportModalProps> = ({ open, onClose, period }) => {
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
-            <FileText className="w-5 h-5 text-primary" />
-            {periodLabel} Report
-          </h2>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary transition-colors">
-            <X className="w-5 h-5 text-muted-foreground" />
-          </button>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-display font-bold text-foreground flex items-center gap-2">
+              <FileText className="w-5 h-5 text-primary" />
+              {periodLabel} Report
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            {!loading && data && (
+              <Button size="sm" variant="outline" className="gap-2" onClick={handleDownloadPdf}>
+                <Download className="w-4 h-4" />
+                Download PDF
+              </Button>
+            )}
+            <button onClick={onClose} className="p-2 rounded-lg hover:bg-secondary transition-colors">
+              <X className="w-5 h-5 text-muted-foreground" />
+            </button>
+          </div>
         </div>
 
         {/* Content */}
