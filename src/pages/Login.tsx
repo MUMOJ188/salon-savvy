@@ -52,12 +52,12 @@ const Login = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl salon-gradient mb-4 shadow-lg">
               <Scissors className="w-8 h-8 text-primary-foreground" />
             </div>
-            <h1 className="text-3xl font-display font-bold text-foreground">Smart Salon</h1>
+            <h1 className="text-3xl font-display font-bold text-white drop-shadow-lg">Smart Salon</h1>
           </div>
 
           <div className="lg:mb-8">
-            <h1 className="text-2xl font-display font-bold text-foreground lg:text-3xl">Welcome back!</h1>
-            <p className="text-muted-foreground mt-1">Sign in to your account to continue.</p>
+            <h1 className="text-2xl font-display font-bold text-lime lg:text-3xl drop-shadow-lg">Welcome back!</h1>
+            <p className="text-white/90 mt-1 drop-shadow-md text-base">Sign in to your account to continue.</p>
           </div>
 
           {/* Form */}
