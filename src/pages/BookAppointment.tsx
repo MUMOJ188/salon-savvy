@@ -128,7 +128,7 @@ const BookAppointment = () => {
           <h3 className="font-semibold text-foreground mb-3">Booking Availability Status:</h3>
           <div className="flex flex-col gap-2 text-sm">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-primary inline-block" />
+              <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
               <span className="text-foreground">Available - Salonist free at this time</span>
             </div>
             <div className="flex items-center gap-2">
