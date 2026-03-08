@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import { Calendar, Users, Clock, TrendingUp } from 'lucide-react';
@@ -13,6 +14,7 @@ interface Booking {
 }
 
 const AdminDashboard = () => {
+  const navigate = useNavigate();
   const [todayBookings, setTodayBookings] = useState<Booking[]>([]);
   const [stats, setStats] = useState({ total: 0, today: 0, clients: 0 });
   const [loading, setLoading] = useState(true);
@@ -46,9 +48,9 @@ const AdminDashboard = () => {
   }, []);
 
   const statCards = [
-    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
-    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent' },
-    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary' },
+    { label: "Today's Appointments", value: stats.today, icon: Calendar, bgClass: 'bg-primary/10', iconClass: 'text-primary', link: '/admin/appointments' },
+    { label: 'Total Bookings', value: stats.total, icon: TrendingUp, bgClass: 'bg-accent/10', iconClass: 'text-accent', link: '/admin/appointments' },
+    { label: 'Registered Clients', value: stats.clients, icon: Users, bgClass: 'bg-primary/10', iconClass: 'text-primary', link: '/admin/clients' },
   ];
 
   return (
@@ -59,7 +61,11 @@ const AdminDashboard = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {statCards.map((s) => (
-            <div key={s.label} className="salon-card flex items-center gap-4">
+            <div
+              key={s.label}
+              onClick={() => navigate(s.link)}
+              className="salon-card flex items-center gap-4 cursor-pointer hover:shadow-lg transition-shadow"
+            >
               <div className={`w-14 h-14 rounded-xl ${s.bgClass} flex items-center justify-center`}>
                 <s.icon className={`w-7 h-7 ${s.iconClass}`} />
               </div>
@@ -69,6 +75,7 @@ const AdminDashboard = () => {
               </div>
             </div>
           ))}
+
         </div>
 
         {/* Today's Schedule */}
