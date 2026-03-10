@@ -22,6 +22,7 @@ const AdminAppointments = () => {
   const [loading, setLoading] = useState(true);
   const [dateFilter, setDateFilter] = useState('');
   const [view, setView] = useState<'all' | 'daily' | 'weekly'>('all');
+  const [rescheduleBooking, setRescheduleBooking] = useState<Booking | null>(null);
 
   const fetchBookings = async () => {
     setLoading(true);
