@@ -137,7 +137,7 @@ const AdminAppointments = () => {
                       <div className="flex gap-1">
                         {b.status !== 'cancelled' && (
                           <>
-                            <button onClick={() => handleReschedule(b)} className="salon-btn-ghost text-xs">Reschedule</button>
+                            <button onClick={() => openReschedule(b)} className="salon-btn-ghost text-xs">Reschedule</button>
                             <button onClick={() => handleCancel(b.id)} className="salon-btn-ghost text-xs text-destructive">Cancel</button>
                           </>
                         )}
