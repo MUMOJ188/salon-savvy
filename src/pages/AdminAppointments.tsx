@@ -150,6 +150,12 @@ const AdminAppointments = () => {
           )}
         </div>
       </div>
+      <RescheduleModal
+        booking={rescheduleBooking}
+        open={!!rescheduleBooking}
+        onOpenChange={(open) => { if (!open) setRescheduleBooking(null); }}
+        onRescheduled={fetchBookings}
+      />
     </DashboardLayout>
   );
 };
