@@ -4,6 +4,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog } from 'lucide-react';
 import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
