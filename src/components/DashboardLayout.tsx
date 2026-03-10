@@ -67,8 +67,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
             <NotificationBell />
             {/* Avatar */}
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shadow-md">
-                {getInitials(profile?.name)}
+              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shadow-md overflow-hidden">
+                {profile?.avatar_url ? (
+                  <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                ) : (
+                  getInitials(profile?.name)
+                )}
               </div>
               <span className="text-sm text-burgundy-foreground/80 hidden sm:block font-medium">
                 {profile?.name}

@@ -8,6 +8,7 @@ interface UserProfile {
   email: string;
   phone: string;
   role: 'admin' | 'client';
+  avatar_url?: string;
 }
 
 interface AuthContextType {
