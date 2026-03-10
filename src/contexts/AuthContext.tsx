@@ -8,6 +8,7 @@ interface UserProfile {
   email: string;
   phone: string;
   role: 'admin' | 'client';
+  avatar_url?: string;
 }
 
 interface AuthContextType {
@@ -41,9 +42,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       .eq('id', user.id)
       .single();
     if (!error && data) {
-      setProfile(data as UserProfile);
+      setProfile({
+        id: data.id,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        role: data.role as 'admin' | 'client',
+        avatar_url: (data as any).avatar_url || '',
+      });
     } else {
-      // Fallback to user_metadata if RLS or table issues
       const meta = user.user_metadata;
       if (meta) {
         setProfile({

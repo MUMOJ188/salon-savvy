@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Link, useLocation } from 'react-router-dom';
-import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User } from 'lucide-react';
+import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog } from 'lucide-react';
 import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
 
@@ -20,11 +20,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         { to: '/admin/appointments', label: 'Appointments', icon: Calendar },
         { to: '/admin/clients', label: 'Clients', icon: Users },
         { to: '/admin/services', label: 'Services', icon: Settings },
+        { to: '/admin/settings', label: 'Settings', icon: Cog },
       ]
     : [
         { to: '/client', label: 'Dashboard', icon: Home },
         { to: '/client/book', label: 'Book', icon: Calendar },
         { to: '/client/appointments', label: 'My Appointments', icon: Clock },
+        { to: '/client/settings', label: 'Settings', icon: Cog },
       ];
 
   const getInitials = (name?: string) => {
@@ -65,8 +67,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
             <NotificationBell />
             {/* Avatar */}
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shadow-md">
-                {getInitials(profile?.name)}
+              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shadow-md overflow-hidden">
+                {profile?.avatar_url ? (
+                  <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                ) : (
+                  getInitials(profile?.name)
+                )}
               </div>
               <span className="text-sm text-burgundy-foreground/80 hidden sm:block font-medium">
                 {profile?.name}

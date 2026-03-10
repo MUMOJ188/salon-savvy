@@ -15,6 +15,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminAppointments from "./pages/AdminAppointments";
 import AdminClients from "./pages/AdminClients";
 import AdminServices from "./pages/AdminServices";
+import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient({
@@ -81,6 +82,10 @@ const AppRoutes = () => (
     <Route path="/admin/appointments" element={<ProtectedRoute role="admin"><AdminAppointments /></ProtectedRoute>} />
     <Route path="/admin/clients" element={<ProtectedRoute role="admin"><AdminClients /></ProtectedRoute>} />
     <Route path="/admin/services" element={<ProtectedRoute role="admin"><AdminServices /></ProtectedRoute>} />
+    <Route path="/admin/settings" element={<ProtectedRoute role="admin"><Settings /></ProtectedRoute>} />
+
+    {/* Shared settings for client */}
+    <Route path="/client/settings" element={<ProtectedRoute role="client"><Settings /></ProtectedRoute>} />
 
     <Route path="*" element={<NotFound />} />
   </Routes>
