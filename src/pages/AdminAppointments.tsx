@@ -3,6 +3,7 @@ import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import { Calendar, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import RescheduleModal from '@/components/admin/RescheduleModal';
 
 interface Booking {
   id: string;
