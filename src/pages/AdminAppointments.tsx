@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import { Calendar, Search } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface Booking {
   id: string;
@@ -9,7 +10,9 @@ interface Booking {
   booking_time: string;
   status: string;
   created_at: string;
-  users: { name: string; phone: string } | null;
+  client_id: string;
+  service_id: string;
+  users: { name: string; phone: string; email?: string } | null;
   services: { service_name: string } | null;
 }
 
@@ -23,7 +26,7 @@ const AdminAppointments = () => {
     setLoading(true);
     let query = supabase
       .from('bookings')
-      .select('*, users:client_id(name, phone), services(service_name)')
+      .select('*, users:client_id(name, phone, email), services(service_name)')
       .order('booking_date', { ascending: false })
       .order('booking_time', { ascending: true });
 
@@ -49,7 +52,7 @@ const AdminAppointments = () => {
     fetchBookings();
   };
 
-  const handleReschedule = async (id: string) => {
+  const handleReschedule = async (booking: Booking) => {
     const newDate = prompt('Enter new date (YYYY-MM-DD):');
     if (!newDate) return;
     const newTime = prompt('Enter new time (HH:MM):');
@@ -68,7 +71,54 @@ const AdminAppointments = () => {
       return;
     }
 
-    await supabase.from('bookings').update({ booking_date: newDate, booking_time: newTime }).eq('id', id);
+    const oldDate = booking.booking_date;
+    const oldTime = booking.booking_time;
+
+    // Update the booking
+    await supabase.from('bookings').update({ booking_date: newDate, booking_time: newTime }).eq('id', booking.id);
+
+    // Create notification for the client
+    const clientName = booking.users?.name || 'Client';
+    const serviceName = booking.services?.service_name || 'Service';
+    const formattedOldDate = new Date(oldDate).toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric' });
+    const formattedNewDate = new Date(newDate).toLocaleDateString('en-KE', { weekday: 'short', month: 'short', day: 'numeric' });
+
+    await supabase.from('notifications').insert({
+      user_id: booking.client_id,
+      type: 'reschedule',
+      title: 'Appointment Rescheduled',
+      message: `Your ${serviceName} appointment has been moved from ${formattedOldDate} at ${oldTime} to ${formattedNewDate} at ${newTime}.`,
+      metadata: {
+        booking_id: booking.id,
+        service_name: serviceName,
+        old_date: oldDate,
+        old_time: oldTime,
+        new_date: newDate,
+        new_time: newTime,
+      },
+    });
+
+    // Send email notification via edge function
+    try {
+      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+      if (projectId && booking.users?.email) {
+        await supabase.functions.invoke('send-reschedule-email', {
+          body: {
+            clientEmail: booking.users.email,
+            clientName,
+            serviceName,
+            oldDate: formattedOldDate,
+            oldTime,
+            newDate: formattedNewDate,
+            newTime,
+          },
+        });
+      }
+    } catch (err) {
+      console.error('Email notification failed:', err);
+    }
+
+    toast.success('Appointment rescheduled and client notified');
     fetchBookings();
   };
 
@@ -151,7 +201,7 @@ const AdminAppointments = () => {
                       <div className="flex gap-1">
                         {b.status !== 'cancelled' && (
                           <>
-                            <button onClick={() => handleReschedule(b.id)} className="salon-btn-ghost text-xs">Reschedule</button>
+                            <button onClick={() => handleReschedule(b)} className="salon-btn-ghost text-xs">Reschedule</button>
                             <button onClick={() => handleCancel(b.id)} className="salon-btn-ghost text-xs text-destructive">Cancel</button>
                           </>
                         )}
