@@ -20,11 +20,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         { to: '/admin/appointments', label: 'Appointments', icon: Calendar },
         { to: '/admin/clients', label: 'Clients', icon: Users },
         { to: '/admin/services', label: 'Services', icon: Settings },
+        { to: '/admin/settings', label: 'Settings', icon: Cog },
       ]
     : [
         { to: '/client', label: 'Dashboard', icon: Home },
         { to: '/client/book', label: 'Book', icon: Calendar },
         { to: '/client/appointments', label: 'My Appointments', icon: Clock },
+        { to: '/client/settings', label: 'Settings', icon: Cog },
       ];
 
   const getInitials = (name?: string) => {

@@ -82,6 +82,10 @@ const AppRoutes = () => (
     <Route path="/admin/appointments" element={<ProtectedRoute role="admin"><AdminAppointments /></ProtectedRoute>} />
     <Route path="/admin/clients" element={<ProtectedRoute role="admin"><AdminClients /></ProtectedRoute>} />
     <Route path="/admin/services" element={<ProtectedRoute role="admin"><AdminServices /></ProtectedRoute>} />
+    <Route path="/admin/settings" element={<ProtectedRoute role="admin"><Settings /></ProtectedRoute>} />
+
+    {/* Shared settings for client */}
+    <Route path="/client/settings" element={<ProtectedRoute role="client"><Settings /></ProtectedRoute>} />
 
     <Route path="*" element={<NotFound />} />
   </Routes>
