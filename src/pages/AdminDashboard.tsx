@@ -94,22 +94,22 @@ const AdminDashboard = () => {
         </div>
 
         {/* Generate Reports */}
-        <div className="salon-card mb-8">
-          <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+        <div className="rounded-2xl p-5 mb-8 bg-burgundy/80 backdrop-blur-md border border-burgundy-foreground/20 shadow-lg">
+          <h2 className="text-lg font-display font-semibold text-burgundy-foreground mb-4 flex items-center gap-2">
             <FileText className="w-5 h-5 text-primary" />
             Generate Reports
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => setReportPeriod('daily')} variant="outline" className="gap-2">
-              <FileText className="w-4 h-4" />
+            <Button onClick={() => setReportPeriod('daily')} className="gap-2 bg-primary/20 text-burgundy-foreground border border-primary/40 hover:bg-primary/40 font-semibold">
+              <FileText className="w-4 h-4 text-primary" />
               Daily Report
             </Button>
-            <Button onClick={() => setReportPeriod('weekly')} variant="outline" className="gap-2">
-              <FileText className="w-4 h-4" />
+            <Button onClick={() => setReportPeriod('weekly')} className="gap-2 bg-primary/20 text-burgundy-foreground border border-primary/40 hover:bg-primary/40 font-semibold">
+              <FileText className="w-4 h-4 text-primary" />
               Weekly Report
             </Button>
-            <Button onClick={() => setReportPeriod('monthly')} variant="outline" className="gap-2">
-              <FileText className="w-4 h-4" />
+            <Button onClick={() => setReportPeriod('monthly')} className="gap-2 bg-primary/20 text-burgundy-foreground border border-primary/40 hover:bg-primary/40 font-semibold">
+              <FileText className="w-4 h-4 text-primary" />
               Monthly Report
             </Button>
           </div>
