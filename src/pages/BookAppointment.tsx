@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useCart, CartItem } from '@/contexts/CartContext';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import CartSection from '@/components/booking/CartSection';
@@ -10,13 +11,6 @@ interface Service {
   id: string;
   service_name: string;
   price: number;
-}
-
-interface CartItem {
-  id: string;
-  service_name: string;
-  price: number;
-  estimated_duration: number;
 }
 
 // Default estimated duration per service (minutes)
