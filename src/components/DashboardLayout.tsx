@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { Link, useLocation } from 'react-router-dom';
-import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog, ArrowLeft } from 'lucide-react';
 import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
 import {
@@ -20,6 +20,7 @@ interface DashboardLayoutProps {
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const { profile, signOut } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const isAdmin = profile?.role === 'admin';
 
   const navItems = isAdmin
@@ -48,6 +49,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       <header className="border-b bg-burgundy sticky top-0 z-30 shadow-lg">
         <div className="container flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate(-1)}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-burgundy-foreground/80 hover:bg-burgundy-foreground/10 transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
             <div className="w-9 h-9 rounded-full salon-gradient flex items-center justify-center shadow-md">
               <Scissors className="w-5 h-5 text-primary-foreground" />
             </div>
