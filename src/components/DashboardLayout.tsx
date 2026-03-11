@@ -20,6 +20,8 @@ interface DashboardLayoutProps {
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const { profile, signOut } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
+  const isAdmin = profile?.role === 'admin';
   const isAdmin = profile?.role === 'admin';
 
   const navItems = isAdmin
