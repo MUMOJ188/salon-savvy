@@ -146,9 +146,12 @@ const BookAppointment = () => {
     const { error: insertError } = await supabase.from('bookings').insert(bookings);
 
     if (insertError) {
+      console.error('Booking insert error:', insertError);
+      console.error('Booking payload:', bookings);
       setError(insertError.message);
     } else {
       setSuccess(true);
+      clearCartCtx();
     }
     setLoading(false);
   };
