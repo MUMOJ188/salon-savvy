@@ -194,7 +194,7 @@ const BookAppointment = () => {
         >
           <source src="/videos/booking-bg.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-background/40" />
       </div>
       <div className="relative z-10 max-w-2xl mx-auto animate-fade-in">
         <div className="text-center mb-8 rounded-2xl px-6 py-8" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 50%, #C05A00 100%)' }}>
