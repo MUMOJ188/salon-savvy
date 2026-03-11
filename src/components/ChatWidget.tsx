@@ -40,9 +40,6 @@ const ChatWidget = () => {
         .order('name');
       if (data) {
         setContacts(data);
-        if (!isAdmin && data.length > 0) {
-          setSelectedContact(data[0].id);
-        }
       }
     };
     fetchContacts();
