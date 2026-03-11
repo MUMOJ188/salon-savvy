@@ -48,9 +48,10 @@ const NotificationBell: React.FC = () => {
         },
         (payload) => {
           const newNotification = payload.new as Notification;
-          if (!newNotification.is_read) {
-            setNotifications((prev) => [newNotification, ...prev]);
-          }
+          setNotifications((prev) => {
+            if (prev.some((n) => n.id === newNotification.id)) return prev;
+            return [newNotification, ...prev];
+          });
         }
       )
       .on(
@@ -63,9 +64,9 @@ const NotificationBell: React.FC = () => {
         },
         (payload) => {
           const updated = payload.new as Notification;
-          if (updated.is_read) {
-            setNotifications((prev) => prev.filter((n) => n.id !== updated.id));
-          }
+          setNotifications((prev) =>
+            prev.map((n) => (n.id === updated.id ? updated : n))
+          );
         }
       )
       .subscribe();
