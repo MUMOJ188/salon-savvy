@@ -210,8 +210,8 @@ const BookAppointment = () => {
         <div className="rounded-2xl mb-6 p-6 text-white relative overflow-hidden">
           <img src={salonInterior2} alt="" className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(192,90,0,0.75) 0%, rgba(122,46,0,0.75) 100%)' }} />
-          <h3 className="font-semibold mb-3">Booking Availability Status:</h3>
-          <div className="flex flex-col gap-2 text-sm">
+          <h3 className="font-semibold mb-3 relative z-10">Booking Availability Status:</h3>
+          <div className="flex flex-col gap-2 text-sm relative z-10">
             {services.map((s) => {
               const isAvailable = !selectedDate || serviceAvailability[s.id] !== false;
               return (
