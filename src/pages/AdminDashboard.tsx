@@ -69,7 +69,7 @@ const AdminDashboard = () => {
         >
           <source src="/videos/admin-bg.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-background/30" />
       </div>
       <div className="animate-fade-in relative z-10">
         <h1 className="text-2xl font-display font-bold text-foreground mb-6">Admin Dashboard</h1>
