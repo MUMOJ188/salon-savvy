@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Paperclip, FileText, Image as ImageIcon } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 
@@ -40,9 +40,6 @@ const ChatWidget = () => {
         .order('name');
       if (data) {
         setContacts(data);
-        if (!isAdmin && data.length > 0) {
-          setSelectedContact(data[0].id);
-        }
       }
     };
     fetchContacts();
@@ -190,10 +187,12 @@ const ChatWidget = () => {
             </button>
           </div>
 
-          {/* Contact list (admin picks client) */}
-          {isAdmin && !selectedContact && (
+          {/* Contact list (both admin and client see contacts first) */}
+          {!selectedContact && (
             <div className="flex-1 overflow-y-auto p-3 space-y-2">
-              <p className="text-xs text-muted-foreground font-medium mb-2">Select a client to chat with:</p>
+              <p className="text-xs text-muted-foreground font-medium mb-2">
+                {isAdmin ? 'Select a client to chat with:' : 'Select an admin to chat with:'}
+              </p>
               {contacts.map((c) => (
                 <button
                   key={c.id}
@@ -204,7 +203,9 @@ const ChatWidget = () => {
                 </button>
               ))}
               {contacts.length === 0 && (
-                <p className="text-muted-foreground text-sm text-center py-8">No clients found.</p>
+                <p className="text-muted-foreground text-sm text-center py-8">
+                  {isAdmin ? 'No clients found.' : 'No admin available.'}
+                </p>
               )}
             </div>
           )}
@@ -212,14 +213,12 @@ const ChatWidget = () => {
           {/* Messages area */}
           {selectedContact && (
             <>
-              {isAdmin && (
-                <button
-                  onClick={() => setSelectedContact(null)}
-                  className="text-xs text-primary px-4 py-2 text-left hover:underline border-b border-border"
-                >
-                  ← Back to contacts
-                </button>
-              )}
+              <button
+                onClick={() => setSelectedContact(null)}
+                className="text-xs text-primary px-4 py-2 text-left hover:underline border-b border-border"
+              >
+                ← Back to contacts
+              </button>
               <div className="flex-1 overflow-y-auto p-3 space-y-3">
                 {messages.length === 0 && (
                   <p className="text-muted-foreground text-xs text-center py-8">No messages yet. Start the conversation!</p>
