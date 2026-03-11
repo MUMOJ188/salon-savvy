@@ -25,7 +25,6 @@ const NotificationBell: React.FC = () => {
       .from('notifications')
       .select('*')
       .eq('user_id', user.id)
-      .eq('is_read', false)
       .order('created_at', { ascending: false })
       .limit(50);
     setNotifications((data as Notification[]) || []);
@@ -49,9 +48,10 @@ const NotificationBell: React.FC = () => {
         },
         (payload) => {
           const newNotification = payload.new as Notification;
-          if (!newNotification.is_read) {
-            setNotifications((prev) => [newNotification, ...prev]);
-          }
+          setNotifications((prev) => {
+            if (prev.some((n) => n.id === newNotification.id)) return prev;
+            return [newNotification, ...prev];
+          });
         }
       )
       .on(
@@ -64,9 +64,9 @@ const NotificationBell: React.FC = () => {
         },
         (payload) => {
           const updated = payload.new as Notification;
-          if (updated.is_read) {
-            setNotifications((prev) => prev.filter((n) => n.id !== updated.id));
-          }
+          setNotifications((prev) =>
+            prev.map((n) => (n.id === updated.id ? updated : n))
+          );
         }
       )
       .subscribe();
@@ -92,20 +92,22 @@ const NotificationBell: React.FC = () => {
       .from('notifications')
       .update({ is_read: true })
       .eq('id', id);
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
+    );
   };
 
   const markAllAsRead = async () => {
-    if (!user || notifications.length === 0) return;
-    const ids = notifications.map((n) => n.id);
+    if (!user || unreadCount === 0) return;
+    const ids = notifications.filter((n) => !n.is_read).map((n) => n.id);
     await supabase
       .from('notifications')
       .update({ is_read: true })
       .in('id', ids);
-    setNotifications([]);
+    setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
   };
 
-  const unreadCount = notifications.length;
+  const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   const formatTime = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -170,20 +172,24 @@ const NotificationBell: React.FC = () => {
               notifications.map((n) => (
                 <div
                   key={n.id}
-                  className="flex items-start gap-3 px-4 py-3 border-b border-border/50 hover:bg-secondary/30 transition-colors"
+                  className={`flex items-start gap-3 px-4 py-3 border-b border-border/50 transition-colors ${
+                    n.is_read ? 'opacity-60 bg-transparent' : 'hover:bg-secondary/30'
+                  }`}
                 >
                   <span className="text-lg mt-0.5">{getIcon(n.type)}</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground">{n.title}</p>
+                    <p className={`text-sm text-foreground ${n.is_read ? 'font-normal' : 'font-semibold'}`}>{n.title}</p>
                     <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{n.message}</p>
                     <p className="text-[10px] text-muted-foreground/60 mt-1">{formatTime(n.created_at)}</p>
                   </div>
-                  <button
-                    onClick={() => markAsRead(n.id)}
-                    className="shrink-0 text-[10px] font-semibold text-primary hover:text-primary/80 bg-primary/10 rounded-lg px-2 py-1 transition-colors"
-                  >
-                    Dismiss
-                  </button>
+                  {!n.is_read && (
+                    <button
+                      onClick={() => markAsRead(n.id)}
+                      className="shrink-0 text-[10px] font-semibold text-primary hover:text-primary/80 bg-primary/10 rounded-lg px-2 py-1 transition-colors"
+                    >
+                      Mark read
+                    </button>
+                  )}
                 </div>
               ))
             )}
