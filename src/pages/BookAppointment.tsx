@@ -198,9 +198,11 @@ const BookAppointment = () => {
         <div className="absolute inset-0 bg-background/40" />
       </div>
       <div className="relative z-10 max-w-2xl mx-auto animate-fade-in">
-        <div className="text-center mb-8 rounded-2xl px-6 py-8" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 50%, #C05A00 100%)' }}>
-          <h1 className="text-3xl font-display font-bold text-white">Contact & Booking</h1>
-          <p className="text-white/70 mt-2">Book your beauty experience with us</p>
+        <div className="text-center mb-8 rounded-2xl px-6 py-8 relative overflow-hidden">
+          <img src={salonInterior} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(59,10,10,0.75) 0%, rgba(122,46,0,0.75) 50%, rgba(192,90,0,0.75) 100%)' }} />
+          <h1 className="text-3xl font-display font-bold text-white relative z-10">Contact & Booking</h1>
+          <p className="text-white/70 mt-2 relative z-10">Book your beauty experience with us</p>
         </div>
 
         {/* Booking Availability Status */}
