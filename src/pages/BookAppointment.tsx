@@ -183,7 +183,20 @@ const BookAppointment = () => {
 
   return (
     <DashboardLayout>
-      <div className="max-w-2xl mx-auto animate-fade-in">
+      {/* Full-page video background */}
+      <div className="fixed inset-0 z-0 overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/videos/booking-bg.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+      </div>
+      <div className="relative z-10 max-w-2xl mx-auto animate-fade-in">
         <div className="text-center mb-8 rounded-2xl px-6 py-8" style={{ background: 'linear-gradient(180deg, #3B0A0A 0%, #7A2E00 50%, #C05A00 100%)' }}>
           <h1 className="text-3xl font-display font-bold text-white">Contact & Booking</h1>
           <p className="text-white/70 mt-2">Book your beauty experience with us</p>
