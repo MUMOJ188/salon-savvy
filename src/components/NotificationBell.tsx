@@ -92,20 +92,22 @@ const NotificationBell: React.FC = () => {
       .from('notifications')
       .update({ is_read: true })
       .eq('id', id);
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
+    );
   };
 
   const markAllAsRead = async () => {
-    if (!user || notifications.length === 0) return;
-    const ids = notifications.map((n) => n.id);
+    if (!user || unreadCount === 0) return;
+    const ids = notifications.filter((n) => !n.is_read).map((n) => n.id);
     await supabase
       .from('notifications')
       .update({ is_read: true })
       .in('id', ids);
-    setNotifications([]);
+    setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
   };
 
-  const unreadCount = notifications.length;
+  const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   const formatTime = (dateStr: string) => {
     const date = new Date(dateStr);
