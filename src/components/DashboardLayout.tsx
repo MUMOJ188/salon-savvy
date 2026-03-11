@@ -5,7 +5,6 @@ import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog, Ar
 import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
 import ChatWidget from '@/components/ChatWidget';
-import NotificationBell from '@/components/NotificationBell';
 import {
   DropdownMenu,
   DropdownMenuContent,
