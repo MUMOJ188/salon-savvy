@@ -72,7 +72,7 @@ const AdminDashboard = () => {
         <div className="absolute inset-0 bg-background/30" />
       </div>
       <div className="animate-fade-in relative z-10">
-        <h1 className="text-2xl font-display font-bold text-burgundy-foreground mb-6">Admin Dashboard</h1>
+        <h1 className="text-2xl font-display font-bold text-primary mb-6">Admin Dashboard</h1>
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
