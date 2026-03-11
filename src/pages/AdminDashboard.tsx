@@ -72,7 +72,7 @@ const AdminDashboard = () => {
         <div className="absolute inset-0 bg-background/30" />
       </div>
       <div className="animate-fade-in relative z-10">
-        <h1 className="text-2xl font-display font-bold text-foreground mb-6">Admin Dashboard</h1>
+        <h1 className="text-2xl font-display font-bold text-burgundy-foreground mb-6">Admin Dashboard</h1>
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
@@ -80,45 +80,44 @@ const AdminDashboard = () => {
             <div
               key={s.label}
               onClick={() => navigate(s.link)}
-              className="salon-card flex items-center gap-4 cursor-pointer hover:shadow-lg transition-shadow"
+              className="flex items-center gap-4 cursor-pointer hover:shadow-xl transition-all duration-300 rounded-2xl p-5 bg-burgundy/80 backdrop-blur-md border border-burgundy-foreground/20 shadow-lg"
             >
               <div className={`w-14 h-14 rounded-xl ${s.bgClass} flex items-center justify-center`}>
                 <s.icon className={`w-7 h-7 ${s.iconClass}`} />
               </div>
               <div>
-                <p className="text-3xl font-bold text-foreground">{loading ? '...' : s.value}</p>
-                <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
+                <p className="text-3xl font-bold text-burgundy-foreground">{loading ? '...' : s.value}</p>
+                <p className="text-sm text-burgundy-foreground/70 font-medium">{s.label}</p>
               </div>
             </div>
           ))}
-
         </div>
 
         {/* Generate Reports */}
-        <div className="salon-card mb-8">
-          <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+        <div className="rounded-2xl p-5 mb-8 bg-burgundy/80 backdrop-blur-md border border-burgundy-foreground/20 shadow-lg">
+          <h2 className="text-lg font-display font-semibold text-burgundy-foreground mb-4 flex items-center gap-2">
             <FileText className="w-5 h-5 text-primary" />
             Generate Reports
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Button onClick={() => setReportPeriod('daily')} variant="outline" className="gap-2">
-              <FileText className="w-4 h-4" />
+            <Button onClick={() => setReportPeriod('daily')} className="gap-2 bg-primary/20 text-burgundy-foreground border border-primary/40 hover:bg-primary/40 font-semibold">
+              <FileText className="w-4 h-4 text-primary" />
               Daily Report
             </Button>
-            <Button onClick={() => setReportPeriod('weekly')} variant="outline" className="gap-2">
-              <FileText className="w-4 h-4" />
+            <Button onClick={() => setReportPeriod('weekly')} className="gap-2 bg-primary/20 text-burgundy-foreground border border-primary/40 hover:bg-primary/40 font-semibold">
+              <FileText className="w-4 h-4 text-primary" />
               Weekly Report
             </Button>
-            <Button onClick={() => setReportPeriod('monthly')} variant="outline" className="gap-2">
-              <FileText className="w-4 h-4" />
+            <Button onClick={() => setReportPeriod('monthly')} className="gap-2 bg-primary/20 text-burgundy-foreground border border-primary/40 hover:bg-primary/40 font-semibold">
+              <FileText className="w-4 h-4 text-primary" />
               Monthly Report
             </Button>
           </div>
         </div>
 
         {/* Today's Schedule */}
-        <div className="salon-card">
-          <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+        <div className="rounded-2xl p-5 bg-burgundy/80 backdrop-blur-md border border-burgundy-foreground/20 shadow-lg">
+          <h2 className="text-lg font-display font-semibold text-burgundy-foreground mb-4 flex items-center gap-2">
             <Clock className="w-5 h-5 text-primary" />
             Today's Schedule
           </h2>
@@ -127,26 +126,26 @@ const AdminDashboard = () => {
               <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           ) : todayBookings.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-8 text-center font-medium">No appointments today.</p>
+            <p className="text-burgundy-foreground/70 text-sm py-8 text-center font-medium">No appointments today.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b">
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Time</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Client</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Phone</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Service</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Status</th>
+                  <tr className="border-b border-burgundy-foreground/20">
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Time</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Client</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Phone</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Service</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {todayBookings.map((b) => (
-                    <tr key={b.id} className="border-b last:border-0 hover:bg-secondary/30 transition-colors">
-                      <td className="py-4 font-semibold text-foreground">{b.booking_time}</td>
-                      <td className="py-4 text-foreground">{b.users?.name || 'N/A'}</td>
-                      <td className="py-4 text-muted-foreground">{b.users?.phone || 'N/A'}</td>
-                      <td className="py-4 text-foreground font-medium">{b.services?.service_name || 'N/A'}</td>
+                    <tr key={b.id} className="border-b border-burgundy-foreground/10 last:border-0 hover:bg-burgundy-foreground/5 transition-colors">
+                      <td className="py-4 font-semibold text-burgundy-foreground">{b.booking_time}</td>
+                      <td className="py-4 text-burgundy-foreground">{b.users?.name || 'N/A'}</td>
+                      <td className="py-4 text-burgundy-foreground/70">{b.users?.phone || 'N/A'}</td>
+                      <td className="py-4 text-burgundy-foreground font-medium">{b.services?.service_name || 'N/A'}</td>
                       <td className="py-4">
                         <span className="salon-badge-confirmed">{b.status}</span>
                       </td>
