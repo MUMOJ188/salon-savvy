@@ -80,18 +80,17 @@ const AdminDashboard = () => {
             <div
               key={s.label}
               onClick={() => navigate(s.link)}
-              className="salon-card flex items-center gap-4 cursor-pointer hover:shadow-lg transition-shadow"
+              className="flex items-center gap-4 cursor-pointer hover:shadow-xl transition-all duration-300 rounded-2xl p-5 bg-burgundy/80 backdrop-blur-md border border-burgundy-foreground/20 shadow-lg"
             >
               <div className={`w-14 h-14 rounded-xl ${s.bgClass} flex items-center justify-center`}>
                 <s.icon className={`w-7 h-7 ${s.iconClass}`} />
               </div>
               <div>
-                <p className="text-3xl font-bold text-foreground">{loading ? '...' : s.value}</p>
-                <p className="text-sm text-muted-foreground font-medium">{s.label}</p>
+                <p className="text-3xl font-bold text-burgundy-foreground">{loading ? '...' : s.value}</p>
+                <p className="text-sm text-burgundy-foreground/70 font-medium">{s.label}</p>
               </div>
             </div>
           ))}
-
         </div>
 
         {/* Generate Reports */}
