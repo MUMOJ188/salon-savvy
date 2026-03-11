@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useCart } from '@/contexts/CartContext';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog, ArrowLeft } from 'lucide-react';
+import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog, ArrowLeft, ShoppingCart, X } from 'lucide-react';
 import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
 import ChatWidget from '@/components/ChatWidget';
