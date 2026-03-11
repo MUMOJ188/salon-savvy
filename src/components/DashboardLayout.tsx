@@ -81,6 +81,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           </nav>
 
           <div className="flex items-center gap-3">
+            {!isAdmin && <CartDropdown />}
             <NotificationBell />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
