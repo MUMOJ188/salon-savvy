@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useCart, CartItem } from '@/contexts/CartContext';
 import { supabase } from '@/lib/supabase';
 import DashboardLayout from '@/components/DashboardLayout';
 import CartSection from '@/components/booking/CartSection';
@@ -10,13 +11,6 @@ interface Service {
   id: string;
   service_name: string;
   price: number;
-}
-
-interface CartItem {
-  id: string;
-  service_name: string;
-  price: number;
-  estimated_duration: number;
 }
 
 // Default estimated duration per service (minutes)
@@ -30,9 +24,9 @@ const TIME_SLOTS = [
 
 const BookAppointment = () => {
   const { profile } = useAuth();
+  const { cart, addToCart: addToCartCtx, removeFromCart: removeFromCartCtx, clearCart: clearCartCtx, isInCart } = useCart();
   const navigate = useNavigate();
   const [services, setServices] = useState<Service[]>([]);
-  const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
@@ -98,27 +92,21 @@ const BookAppointment = () => {
     setSelectedTime('');
   }, [selectedDate, cart]);
 
-  const isInCart = (serviceId: string) => cart.some((item) => item.id === serviceId);
-
   const addToCart = (service: Service) => {
-    if (isInCart(service.id)) return;
-    setCart((prev) => [
-      ...prev,
-      {
-        id: service.id,
-        service_name: service.service_name,
-        price: service.price,
-        estimated_duration: DEFAULT_DURATION,
-      },
-    ]);
+    addToCartCtx({
+      id: service.id,
+      service_name: service.service_name,
+      price: service.price,
+      estimated_duration: DEFAULT_DURATION,
+    });
   };
 
   const removeFromCart = (serviceId: string) => {
-    setCart((prev) => prev.filter((item) => item.id !== serviceId));
+    removeFromCartCtx(serviceId);
   };
 
   const clearCart = () => {
-    setCart([]);
+    clearCartCtx();
     setSelectedTime('');
   };
 
