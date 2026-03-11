@@ -207,7 +207,9 @@ const BookAppointment = () => {
         </div>
 
         {/* Booking Availability Status */}
-        <div className="rounded-2xl mb-6 p-6 text-white" style={{ background: 'linear-gradient(180deg, #C05A00 0%, #7A2E00 100%)' }}>
+        <div className="rounded-2xl mb-6 p-6 text-white relative overflow-hidden">
+          <img src={salonInterior2} alt="" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(192,90,0,0.75) 0%, rgba(122,46,0,0.75) 100%)' }} />
           <h3 className="font-semibold mb-3">Booking Availability Status:</h3>
           <div className="flex flex-col gap-2 text-sm">
             {services.map((s) => {
