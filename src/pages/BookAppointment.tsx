@@ -24,9 +24,9 @@ const TIME_SLOTS = [
 
 const BookAppointment = () => {
   const { profile } = useAuth();
+  const { cart, addToCart: addToCartCtx, removeFromCart: removeFromCartCtx, clearCart: clearCartCtx, isInCart } = useCart();
   const navigate = useNavigate();
   const [services, setServices] = useState<Service[]>([]);
-  const [cart, setCart] = useState<CartItem[]>([]);
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
