@@ -169,6 +169,11 @@ const ChatWidget = () => {
         </button>
       )}
 
+      {/* Backdrop */}
+      {open && (
+        <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
+      )}
+
       {/* Chat Window */}
       {open && (
         <div className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 w-[340px] h-[460px] rounded-2xl shadow-2xl border border-border flex flex-col overflow-hidden bg-card">
