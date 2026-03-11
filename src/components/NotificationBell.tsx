@@ -32,9 +32,9 @@ const NotificationBell: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchNotifications();
-
     if (!user) return;
+
+    fetchNotifications();
 
     // Realtime subscription for instant notifications
     const channel = supabase
