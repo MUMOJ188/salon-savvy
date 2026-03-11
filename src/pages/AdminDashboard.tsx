@@ -58,7 +58,20 @@ const AdminDashboard = () => {
 
   return (
     <DashboardLayout>
-      <div className="animate-fade-in">
+      {/* Full-page video background */}
+      <div className="fixed inset-0 z-0 overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/videos/admin-bg.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+      </div>
+      <div className="animate-fade-in relative z-10">
         <h1 className="text-2xl font-display font-bold text-foreground mb-6">Admin Dashboard</h1>
 
         {/* Stats */}
