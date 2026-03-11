@@ -74,9 +74,9 @@ const AppRoutes = () => (
     <Route path="/reset-password" element={<ResetPassword />} />
 
     {/* Client routes */}
-    <Route path="/client" element={<ProtectedRoute role="client"><CartProvider><ClientDashboard /></CartProvider></ProtectedRoute>} />
-    <Route path="/client/book" element={<ProtectedRoute role="client"><CartProvider><BookAppointment /></CartProvider></ProtectedRoute>} />
-    <Route path="/client/appointments" element={<ProtectedRoute role="client"><CartProvider><ClientAppointments /></CartProvider></ProtectedRoute>} />
+    <Route path="/client" element={<ProtectedRoute role="client"><ClientDashboard /></ProtectedRoute>} />
+    <Route path="/client/book" element={<ProtectedRoute role="client"><BookAppointment /></ProtectedRoute>} />
+    <Route path="/client/appointments" element={<ProtectedRoute role="client"><ClientAppointments /></ProtectedRoute>} />
 
     {/* Admin routes */}
     <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
