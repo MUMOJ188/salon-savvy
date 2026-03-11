@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Scissors, LogOut, Calendar, Clock, Users, Settings, Home, User, Cog, ArrowLeft } from 'lucide-react';
 import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
+import ChatWidget from '@/components/ChatWidget';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -135,6 +136,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         {children}
       </main>
 
+      <ChatWidget />
       <Footer />
     </div>
   );
