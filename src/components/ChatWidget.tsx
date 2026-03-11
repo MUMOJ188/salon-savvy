@@ -213,14 +213,12 @@ const ChatWidget = () => {
           {/* Messages area */}
           {selectedContact && (
             <>
-              {isAdmin && (
-                <button
-                  onClick={() => setSelectedContact(null)}
-                  className="text-xs text-primary px-4 py-2 text-left hover:underline border-b border-border"
-                >
-                  ← Back to contacts
-                </button>
-              )}
+              <button
+                onClick={() => setSelectedContact(null)}
+                className="text-xs text-primary px-4 py-2 text-left hover:underline border-b border-border"
+              >
+                ← Back to contacts
+              </button>
               <div className="flex-1 overflow-y-auto p-3 space-y-3">
                 {messages.length === 0 && (
                   <p className="text-muted-foreground text-xs text-center py-8">No messages yet. Start the conversation!</p>
