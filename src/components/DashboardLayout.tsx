@@ -136,6 +136,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         {children}
       </main>
 
+      <ChatWidget />
       <Footer />
     </div>
   );
