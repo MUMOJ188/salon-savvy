@@ -116,8 +116,8 @@ const AdminDashboard = () => {
         </div>
 
         {/* Today's Schedule */}
-        <div className="salon-card">
-          <h2 className="text-lg font-display font-semibold text-foreground mb-4 flex items-center gap-2">
+        <div className="rounded-2xl p-5 bg-burgundy/80 backdrop-blur-md border border-burgundy-foreground/20 shadow-lg">
+          <h2 className="text-lg font-display font-semibold text-burgundy-foreground mb-4 flex items-center gap-2">
             <Clock className="w-5 h-5 text-primary" />
             Today's Schedule
           </h2>
@@ -126,26 +126,26 @@ const AdminDashboard = () => {
               <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           ) : todayBookings.length === 0 ? (
-            <p className="text-muted-foreground text-sm py-8 text-center font-medium">No appointments today.</p>
+            <p className="text-burgundy-foreground/70 text-sm py-8 text-center font-medium">No appointments today.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b">
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Time</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Client</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Phone</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Service</th>
-                    <th className="pb-3 text-left text-muted-foreground font-semibold text-xs uppercase tracking-wider">Status</th>
+                  <tr className="border-b border-burgundy-foreground/20">
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Time</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Client</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Phone</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Service</th>
+                    <th className="pb-3 text-left text-burgundy-foreground/70 font-semibold text-xs uppercase tracking-wider">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {todayBookings.map((b) => (
-                    <tr key={b.id} className="border-b last:border-0 hover:bg-secondary/30 transition-colors">
-                      <td className="py-4 font-semibold text-foreground">{b.booking_time}</td>
-                      <td className="py-4 text-foreground">{b.users?.name || 'N/A'}</td>
-                      <td className="py-4 text-muted-foreground">{b.users?.phone || 'N/A'}</td>
-                      <td className="py-4 text-foreground font-medium">{b.services?.service_name || 'N/A'}</td>
+                    <tr key={b.id} className="border-b border-burgundy-foreground/10 last:border-0 hover:bg-burgundy-foreground/5 transition-colors">
+                      <td className="py-4 font-semibold text-burgundy-foreground">{b.booking_time}</td>
+                      <td className="py-4 text-burgundy-foreground">{b.users?.name || 'N/A'}</td>
+                      <td className="py-4 text-burgundy-foreground/70">{b.users?.phone || 'N/A'}</td>
+                      <td className="py-4 text-burgundy-foreground font-medium">{b.services?.service_name || 'N/A'}</td>
                       <td className="py-4">
                         <span className="salon-badge-confirmed">{b.status}</span>
                       </td>
