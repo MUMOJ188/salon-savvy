@@ -22,7 +22,6 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const isAdmin = profile?.role === 'admin';
-  const isAdmin = profile?.role === 'admin';
 
   const navItems = isAdmin
     ? [
