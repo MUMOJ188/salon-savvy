@@ -40,20 +40,32 @@ const ClientDashboard = () => {
   return (
     <DashboardLayout>
       <div className="animate-fade-in">
-        {/* Welcome banner */}
-        <div className="salon-gradient-burgundy rounded-2xl p-6 mb-8 shadow-lg">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-display font-bold text-burgundy-foreground flex items-center gap-2">
-                <Sparkles className="w-6 h-6 text-primary" />
-                Welcome, {profile?.name?.split(' ')[0]}!
-              </h1>
-              <p className="text-burgundy-foreground/70 text-sm mt-1">Manage your salon appointments</p>
+        {/* Welcome banner with video background */}
+        <div className="relative rounded-2xl overflow-hidden mb-8 shadow-lg">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover"
+          >
+            <source src="/videos/salon-bg.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-burgundy/60" />
+          <div className="relative z-10 p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-display font-bold text-burgundy-foreground flex items-center gap-2">
+                  <Sparkles className="w-6 h-6 text-primary" />
+                  Welcome, {profile?.name?.split(' ')[0]}!
+                </h1>
+                <p className="text-burgundy-foreground/70 text-sm mt-1">Manage your salon appointments</p>
+              </div>
+              <Link to="/client/book" className="salon-btn-primary shadow-lg">
+                <Plus className="w-4 h-4" />
+                Book Now
+              </Link>
             </div>
-            <Link to="/client/book" className="salon-btn-primary shadow-lg">
-              <Plus className="w-4 h-4" />
-              Book Now
-            </Link>
           </div>
         </div>
 
