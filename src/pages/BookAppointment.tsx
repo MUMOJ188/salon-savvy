@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import salonInterior from '@/assets/salon-interior.jpg';
+import salonInterior2 from '@/assets/salon-interior-2.jpg';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCart, CartItem } from '@/contexts/CartContext';
 import { supabase } from '@/lib/supabase';
