@@ -92,27 +92,21 @@ const BookAppointment = () => {
     setSelectedTime('');
   }, [selectedDate, cart]);
 
-  const isInCart = (serviceId: string) => cart.some((item) => item.id === serviceId);
-
   const addToCart = (service: Service) => {
-    if (isInCart(service.id)) return;
-    setCart((prev) => [
-      ...prev,
-      {
-        id: service.id,
-        service_name: service.service_name,
-        price: service.price,
-        estimated_duration: DEFAULT_DURATION,
-      },
-    ]);
+    addToCartCtx({
+      id: service.id,
+      service_name: service.service_name,
+      price: service.price,
+      estimated_duration: DEFAULT_DURATION,
+    });
   };
 
   const removeFromCart = (serviceId: string) => {
-    setCart((prev) => prev.filter((item) => item.id !== serviceId));
+    removeFromCartCtx(serviceId);
   };
 
   const clearCart = () => {
-    setCart([]);
+    clearCartCtx();
     setSelectedTime('');
   };
 
