@@ -19,6 +19,90 @@ interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
+const CartDropdown: React.FC = () => {
+  const { cart, removeFromCart, clearCart } = useCart();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    if (open) document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [open]);
+
+  const totalPrice = cart.reduce((sum, item) => sum + item.price, 0);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        onClick={() => setOpen(!open)}
+        className="relative w-9 h-9 rounded-full flex items-center justify-center text-burgundy-foreground/80 hover:bg-burgundy-foreground/10 transition-colors"
+      >
+        <ShoppingCart className="w-5 h-5" />
+        {cart.length > 0 && (
+          <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">
+            {cart.length}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-12 w-80 rounded-xl border bg-popover text-popover-foreground shadow-xl z-50 animate-in fade-in-0 zoom-in-95">
+          <div className="p-4">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-display font-semibold text-sm">Your Cart ({cart.length})</h3>
+              {cart.length > 0 && (
+                <button onClick={() => { clearCart(); setOpen(false); }} className="text-xs text-destructive hover:text-destructive/80 font-medium">
+                  Clear All
+                </button>
+              )}
+            </div>
+
+            {cart.length === 0 ? (
+              <p className="text-sm text-muted-foreground text-center py-4">Your cart is empty</p>
+            ) : (
+              <>
+                <div className="space-y-2 max-h-60 overflow-y-auto">
+                  {cart.map((item) => (
+                    <div key={item.id} className="flex items-center justify-between p-2.5 rounded-lg bg-secondary/50 border border-border/50">
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-foreground text-sm truncate">{item.service_name}</p>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <span className="text-xs text-primary font-bold">KSh {item.price}</span>
+                          <span className="text-xs text-muted-foreground flex items-center gap-0.5">
+                            <Clock className="w-3 h-3" />
+                            ~{item.estimated_duration}min
+                          </span>
+                        </div>
+                      </div>
+                      <button onClick={() => removeFromCart(item.id)} className="p-1 rounded text-muted-foreground hover:text-destructive transition-colors">
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div className="border-t border-border mt-3 pt-3 flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Total</span>
+                  <span className="font-bold text-foreground">KSh {totalPrice}</span>
+                </div>
+                <Link
+                  to="/client/book"
+                  onClick={() => setOpen(false)}
+                  className="salon-btn-primary w-full mt-3 text-center text-sm"
+                >
+                  Continue Booking
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const { profile, signOut } = useAuth();
   const location = useLocation();
