@@ -187,10 +187,12 @@ const ChatWidget = () => {
             </button>
           </div>
 
-          {/* Contact list (admin picks client) */}
-          {isAdmin && !selectedContact && (
+          {/* Contact list (both admin and client see contacts first) */}
+          {!selectedContact && (
             <div className="flex-1 overflow-y-auto p-3 space-y-2">
-              <p className="text-xs text-muted-foreground font-medium mb-2">Select a client to chat with:</p>
+              <p className="text-xs text-muted-foreground font-medium mb-2">
+                {isAdmin ? 'Select a client to chat with:' : 'Select an admin to chat with:'}
+              </p>
               {contacts.map((c) => (
                 <button
                   key={c.id}
@@ -201,7 +203,9 @@ const ChatWidget = () => {
                 </button>
               ))}
               {contacts.length === 0 && (
-                <p className="text-muted-foreground text-sm text-center py-8">No clients found.</p>
+                <p className="text-muted-foreground text-sm text-center py-8">
+                  {isAdmin ? 'No clients found.' : 'No admin available.'}
+                </p>
               )}
             </div>
           )}
