@@ -172,20 +172,24 @@ const NotificationBell: React.FC = () => {
               notifications.map((n) => (
                 <div
                   key={n.id}
-                  className="flex items-start gap-3 px-4 py-3 border-b border-border/50 hover:bg-secondary/30 transition-colors"
+                  className={`flex items-start gap-3 px-4 py-3 border-b border-border/50 transition-colors ${
+                    n.is_read ? 'opacity-60 bg-transparent' : 'hover:bg-secondary/30'
+                  }`}
                 >
                   <span className="text-lg mt-0.5">{getIcon(n.type)}</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground">{n.title}</p>
+                    <p className={`text-sm text-foreground ${n.is_read ? 'font-normal' : 'font-semibold'}`}>{n.title}</p>
                     <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{n.message}</p>
                     <p className="text-[10px] text-muted-foreground/60 mt-1">{formatTime(n.created_at)}</p>
                   </div>
-                  <button
-                    onClick={() => markAsRead(n.id)}
-                    className="shrink-0 text-[10px] font-semibold text-primary hover:text-primary/80 bg-primary/10 rounded-lg px-2 py-1 transition-colors"
-                  >
-                    Dismiss
-                  </button>
+                  {!n.is_read && (
+                    <button
+                      onClick={() => markAsRead(n.id)}
+                      className="shrink-0 text-[10px] font-semibold text-primary hover:text-primary/80 bg-primary/10 rounded-lg px-2 py-1 transition-colors"
+                    >
+                      Mark read
+                    </button>
+                  )}
                 </div>
               ))
             )}
