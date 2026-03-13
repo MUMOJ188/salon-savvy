@@ -109,6 +109,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         role,
       });
       if (profileError) return { error: profileError };
+
+      // Sign out immediately so user must log in after confirming email
+      await supabase.auth.signOut();
+      setUser(null);
+      setProfile(null);
     }
 
     return { error };
