@@ -68,6 +68,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     // Listen for auth changes first
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (isSigningUp.current) return;
       if (session?.user) {
         setUser(session.user);
         setTimeout(() => fetchProfile(session.user), 0);
