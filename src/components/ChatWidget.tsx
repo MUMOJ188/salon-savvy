@@ -24,6 +24,7 @@ const ChatWidget = () => {
   const [contacts, setContacts] = useState<{ id: string; name: string; role: string }[]>([]);
   const [selectedContact, setSelectedContact] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isAdmin = profile?.role === 'admin';
