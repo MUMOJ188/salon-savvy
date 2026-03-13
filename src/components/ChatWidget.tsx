@@ -229,15 +229,23 @@ const ChatWidget = () => {
               <p className="text-xs text-muted-foreground font-medium mb-2">
                 {isAdmin ? 'Select a client to chat with:' : 'Select an admin to chat with:'}
               </p>
-              {contacts.map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => setSelectedContact(c.id)}
-                  className="w-full text-left px-4 py-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors text-sm font-medium text-foreground"
-                >
-                  {c.name}
-                </button>
-              ))}
+              {contacts.map((c) => {
+                const contactUnread = unreadPerContact[c.id] || 0;
+                return (
+                  <button
+                    key={c.id}
+                    onClick={() => setSelectedContact(c.id)}
+                    className="w-full text-left px-4 py-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors text-sm font-medium text-foreground flex items-center justify-between"
+                  >
+                    <span>{c.name}</span>
+                    {contactUnread > 0 && (
+                      <span className="w-5 h-5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center shrink-0">
+                        {contactUnread > 99 ? '99+' : contactUnread}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
               {contacts.length === 0 && (
                 <p className="text-muted-foreground text-sm text-center py-8">
                   {isAdmin ? 'No clients found.' : 'No admin available.'}
