@@ -33,6 +33,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const isSigningUp = React.useRef(false);
 
   // Fetch user profile from the users table
   const fetchProfile = async (user: User) => {
@@ -67,6 +68,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     // Listen for auth changes first
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (isSigningUp.current) return;
       if (session?.user) {
         setUser(session.user);
         setTimeout(() => fetchProfile(session.user), 0);
@@ -90,6 +92,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const signUp = async (email: string, password: string, name: string, phone: string, role: 'admin' | 'client') => {
+    isSigningUp.current = true;
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -108,7 +111,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         phone,
         role,
       });
-      if (profileError) return { error: profileError };
+      if (profileError) {
+        isSigningUp.current = false;
+        return { error: profileError };
+      }
 
       // Sign out immediately so user must log in after confirming email
       await supabase.auth.signOut();
@@ -116,6 +122,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setProfile(null);
     }
 
+    isSigningUp.current = false;
     return { error };
   };
 
