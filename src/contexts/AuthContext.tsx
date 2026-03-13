@@ -92,6 +92,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const signUp = async (email: string, password: string, name: string, phone: string, role: 'admin' | 'client') => {
+    isSigningUp.current = true;
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -110,7 +111,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         phone,
         role,
       });
-      if (profileError) return { error: profileError };
+      if (profileError) {
+        isSigningUp.current = false;
+        return { error: profileError };
+      }
 
       // Sign out immediately so user must log in after confirming email
       await supabase.auth.signOut();
@@ -118,6 +122,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setProfile(null);
     }
 
+    isSigningUp.current = false;
     return { error };
   };
 
