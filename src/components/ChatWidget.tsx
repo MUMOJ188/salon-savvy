@@ -27,36 +27,36 @@ const ChatWidget = () => {
   const [unreadCount, setUnreadCount] = useState(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [unreadPerContact, setUnreadPerContact] = useState<Record<string, number>>({});
   const isAdmin = profile?.role === 'admin';
 
-  // Fetch unread message count
+  // Fetch unread message counts per sender
   useEffect(() => {
     if (!profile) return;
     const fetchUnread = async () => {
-      const { count } = await supabase
+      const { data } = await supabase
         .from('messages')
-        .select('*', { count: 'exact', head: true })
-        .eq('receiver_id', profile.id)
-        .not('sender_id', 'eq', profile.id);
-      setUnreadCount(count || 0);
+        .select('sender_id')
+        .eq('receiver_id', profile.id);
+      const counts: Record<string, number> = {};
+      (data || []).forEach((msg) => {
+        counts[msg.sender_id] = (counts[msg.sender_id] || 0) + 1;
+      });
+      setUnreadPerContact(counts);
+      setUnreadCount(Object.values(counts).reduce((a, b) => a + b, 0));
     };
     fetchUnread();
 
-    // Listen for new incoming messages to update badge
     const unreadChannel = supabase
       .channel(`unread-${profile.id}`)
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'messages', filter: `receiver_id=eq.${profile.id}` },
-        () => {
-          fetchUnread();
-        }
+        () => { fetchUnread(); }
       )
       .subscribe();
 
-    return () => {
-      supabase.removeChannel(unreadChannel);
-    };
+    return () => { supabase.removeChannel(unreadChannel); };
   }, [profile]);
 
   // Fetch contacts (admins for clients, clients for admins)
