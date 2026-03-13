@@ -29,6 +29,36 @@ const ChatWidget = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isAdmin = profile?.role === 'admin';
 
+  // Fetch unread message count
+  useEffect(() => {
+    if (!profile) return;
+    const fetchUnread = async () => {
+      const { count } = await supabase
+        .from('messages')
+        .select('*', { count: 'exact', head: true })
+        .eq('receiver_id', profile.id)
+        .not('sender_id', 'eq', profile.id);
+      setUnreadCount(count || 0);
+    };
+    fetchUnread();
+
+    // Listen for new incoming messages to update badge
+    const unreadChannel = supabase
+      .channel(`unread-${profile.id}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'messages', filter: `receiver_id=eq.${profile.id}` },
+        () => {
+          fetchUnread();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(unreadChannel);
+    };
+  }, [profile]);
+
   // Fetch contacts (admins for clients, clients for admins)
   useEffect(() => {
     if (!profile) return;
